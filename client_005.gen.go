@@ -17,6 +17,231 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// NewApiPromptsCreateRequest calls the generic ApiPromptsCreate builder with application/json body
+func NewApiPromptsCreateRequest(server string, body ApiPromptsCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewApiPromptsCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewApiPromptsCreateRequestWithFormdataBody calls the generic ApiPromptsCreate builder with application/x-www-form-urlencoded body
+func NewApiPromptsCreateRequestWithFormdataBody(server string, body ApiPromptsCreateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewApiPromptsCreateRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewApiPromptsCreateRequestWithBody constructs an http.Request for the ApiPromptsCreate method, with any body, and a specified content type
+func NewApiPromptsCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/prompts/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewApiPromptsCompatibleProjectsListRequest constructs an http.Request for the ApiPromptsCompatibleProjectsList method
+func NewApiPromptsCompatibleProjectsListRequest(server string, params *ApiPromptsCompatibleProjectsListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/prompts/compatible-projects")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Archived != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "archived", *params.Archived, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ids != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "ids", *params.Ids, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IsSkillAssessment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "is_skill_assessment", *params.IsSkillAssessment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ordering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ordering", *params.Ordering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_type", *params.ProjectType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.SourceInterfaceId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "source_interface_id", *params.SourceInterfaceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "number", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Title != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "title", *params.Title, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Workspaces != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "workspaces", *params.Workspaces, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewApiPromptsDestroyRequest constructs an http.Request for the ApiPromptsDestroy method
 func NewApiPromptsDestroyRequest(server string, id int) (*http.Request, error) {
 	var err error
@@ -11684,14 +11909,23 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PATCH /api/blueprints/{id}/ (the `ApiBlueprintsPartialUpdate` operationId).
 	ApiBlueprintsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body ApiBlueprintsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiBlueprintsPartialUpdateResponse, error)
 
-	// ApiBlueprintsCreateProjectRetrieveWithResponse Create project from blueprint
+	// ApiBlueprintsCreateProjectRetrieveWithResponse Confirm creating project from blueprint
 	//
-	// Create a new project from an existing blueprint. On success, user is redirected to the new project with a 302.
+	// Render a CSRF-protected confirmation page for creating a project from a blueprint, or redirect unauthenticated visitors to trial signup. Never mutates server state.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/blueprints/{share_id}/create-project (the `ApiBlueprintsCreateProjectRetrieve` operationId).
 	ApiBlueprintsCreateProjectRetrieveWithResponse(ctx context.Context, shareId string, reqEditors ...RequestEditorFn) (*ApiBlueprintsCreateProjectRetrieveResponse, error)
+
+	// ApiBlueprintsCreateProjectCreateWithResponse Create project from blueprint
+	//
+	// Create a new project from an existing blueprint. Requires a valid CSRF token and redirects to the new project with a 302.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/blueprints/{share_id}/create-project (the `ApiBlueprintsCreateProjectCreate` operationId).
+	ApiBlueprintsCreateProjectCreateWithResponse(ctx context.Context, shareId string, reqEditors ...RequestEditorFn) (*ApiBlueprintsCreateProjectCreateResponse, error)
 
 	// ApiCommentsListWithResponse ✨ List comments
 	//

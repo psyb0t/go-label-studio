@@ -2808,12 +2808,17 @@ type AllRolesProjectList struct {
 	Description      *string `json:"description,omitempty"`
 	DescriptionShort *string `json:"description_short,omitempty"`
 
-	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
 	DmColumnDefaults *struct {
 		// Explore Main Data Manager grid.
 		Explore *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -2821,8 +2826,13 @@ type AllRolesProjectList struct {
 
 		// Labeling Quick View (reserved).
 		Labeling *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -2876,6 +2886,9 @@ type AllRolesProjectList struct {
 
 	// MaxAdditionalAnnotatorsAssignable Maximum additional annotators
 	MaxAdditionalAnnotatorsAssignable *int `json:"max_additional_annotators_assignable,omitempty"`
+
+	// MaxExtraAnnotations Maximum extra annotations Low Agreement Resolution can add to the project, beyond each task's Annotations per task. Null means no limit.
+	MaxExtraAnnotations *int `json:"max_extra_annotations,omitempty"`
 
 	// MaximumAnnotations Annotations per task
 	MaximumAnnotations *int                      `json:"maximum_annotations,omitempty"`
@@ -8406,12 +8419,17 @@ type LseProject struct {
 	// DmColumnAccess Effective Annotator/Reviewer column deny lists. Managers+ see both roles.
 	DmColumnAccess interface{} `json:"dm_column_access,omitempty"`
 
-	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
 	DmColumnDefaults *struct {
 		// Explore Main Data Manager grid.
 		Explore *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -8419,8 +8437,13 @@ type LseProject struct {
 
 		// Labeling Quick View (reserved).
 		Labeling *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -8470,6 +8493,9 @@ type LseProject struct {
 
 	// MaxAdditionalAnnotatorsAssignable Maximum additional annotators
 	MaxAdditionalAnnotatorsAssignable *int `json:"max_additional_annotators_assignable,omitempty"`
+
+	// MaxExtraAnnotations Maximum extra annotations Low Agreement Resolution can add to the project, beyond each task's Annotations per task. Null means no limit.
+	MaxExtraAnnotations *int `json:"max_extra_annotations,omitempty"`
 
 	// MaximumAnnotations Annotations per task
 	MaximumAnnotations *int                      `json:"maximum_annotations,omitempty"`
@@ -8666,12 +8692,17 @@ type LseProjectCreate struct {
 	// DmColumnAccess Effective Annotator/Reviewer column deny lists. Managers+ see both roles.
 	DmColumnAccess interface{} `json:"dm_column_access,omitempty"`
 
-	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
 	DmColumnDefaults *struct {
 		// Explore Main Data Manager grid.
 		Explore *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -8679,8 +8710,13 @@ type LseProjectCreate struct {
 
 		// Labeling Quick View (reserved).
 		Labeling *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -8829,12 +8865,17 @@ type LseProjectCreateRequest struct {
 	// Description Description (Public)
 	Description *string `json:"description,omitempty"`
 
-	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
 	DmColumnDefaults *struct {
 		// Explore Main Data Manager grid.
 		Explore *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -8842,8 +8883,13 @@ type LseProjectCreateRequest struct {
 
 		// Labeling Quick View (reserved).
 		Labeling *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -9030,12 +9076,17 @@ type LseProjectResponse struct {
 	// DmColumnAccess Effective Annotator/Reviewer column deny lists. Managers+ see both roles.
 	DmColumnAccess interface{} `json:"dm_column_access,omitempty"`
 
-	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
 	DmColumnDefaults *struct {
 		// Explore Main Data Manager grid.
 		Explore *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -9043,8 +9094,13 @@ type LseProjectResponse struct {
 
 		// Labeling Quick View (reserved).
 		Labeling *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -9094,6 +9150,9 @@ type LseProjectResponse struct {
 
 	// MaxAdditionalAnnotatorsAssignable Maximum additional annotators
 	MaxAdditionalAnnotatorsAssignable *int `json:"max_additional_annotators_assignable,omitempty"`
+
+	// MaxExtraAnnotations Maximum extra annotations Low Agreement Resolution can add to the project, beyond each task's Annotations per task. Null means no limit.
+	MaxExtraAnnotations *int `json:"max_extra_annotations,omitempty"`
 
 	// MaximumAnnotations Annotations per task
 	MaximumAnnotations *int                      `json:"maximum_annotations,omitempty"`
@@ -12253,12 +12312,17 @@ type PatchedLseProjectUpdateRequest struct {
 	// Description Description (Public)
 	Description *string `json:"description,omitempty"`
 
-	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (shared order, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
+	// DmColumnDefaults Soft Data Manager column visibility and order defaults. Returned on project reads for every role so Data Manager can apply them at runtime; Managers and above may set this. explore is the main grid (order for Managers+ and Reviewers, optional order_by_role.AN for Annotators, role-keyed visible lists). labeling is reserved for independent Quick View defaults. On update, omitted surfaces keep their stored values; send null to clear both surfaces.
 	DmColumnDefaults *struct {
 		// Explore Main Data Manager grid.
 		Explore *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -12266,8 +12330,13 @@ type PatchedLseProjectUpdateRequest struct {
 
 		// Labeling Quick View (reserved).
 		Labeling *struct {
-			// Order Shared column id order for this surface.
+			// Order Column id order for this surface (Managers+ and Reviewers on explore).
 			Order *[]string `json:"order,omitempty"`
+
+			// OrderByRole Explore only. AN is the Annotators own column order; absent or empty inherits order.
+			OrderByRole *struct {
+				AN *[]string `json:"AN,omitempty"`
+			} `json:"order_by_role,omitempty"`
 
 			// Visible Public organization role to visible column ids.
 			Visible *map[string][]string `json:"visible,omitempty"`
@@ -12301,6 +12370,9 @@ type PatchedLseProjectUpdateRequest struct {
 
 	// MaxAdditionalAnnotatorsAssignable Maximum additional annotators
 	MaxAdditionalAnnotatorsAssignable *int `json:"max_additional_annotators_assignable,omitempty"`
+
+	// MaxExtraAnnotations Maximum extra annotations Low Agreement Resolution can add to the project, beyond each task's Annotations per task. Null means no limit.
+	MaxExtraAnnotations *int `json:"max_extra_annotations,omitempty"`
 
 	// MaximumAnnotations Annotations per task
 	MaximumAnnotations *int `json:"maximum_annotations,omitempty"`
@@ -19937,75 +20009,3 @@ type ApiSamlSettingsValidateMetadataUrlCreateJSONRequestBody = ValidateSamlMetad
 
 // ApiSamlSettingsValidateMetadataUrlCreateFormdataRequestBody defines body for ApiSamlSettingsValidateMetadataUrlCreate for application/x-www-form-urlencoded ContentType.
 type ApiSamlSettingsValidateMetadataUrlCreateFormdataRequestBody = ValidateSamlMetadataUrlRequestRequest
-
-// ApiSamlSettingsValidateMetadataUrlCreateMultipartRequestBody defines body for ApiSamlSettingsValidateMetadataUrlCreate for multipart/form-data ContentType.
-type ApiSamlSettingsValidateMetadataUrlCreateMultipartRequestBody = ValidateSamlMetadataUrlRequestRequest
-
-// ApiScimSettingsCreateJSONRequestBody defines body for ApiScimSettingsCreate for application/json ContentType.
-type ApiScimSettingsCreateJSONRequestBody = ScimSettingsUpdateRequest
-
-// ApiScimSettingsCreateFormdataRequestBody defines body for ApiScimSettingsCreate for application/x-www-form-urlencoded ContentType.
-type ApiScimSettingsCreateFormdataRequestBody = ScimSettingsUpdateRequest
-
-// ApiScimSettingsCreateMultipartRequestBody defines body for ApiScimSettingsCreate for multipart/form-data ContentType.
-type ApiScimSettingsCreateMultipartRequestBody = ScimSettingsUpdateRequest
-
-// ApiSessionPolicyPartialUpdateJSONRequestBody defines body for ApiSessionPolicyPartialUpdate for application/json ContentType.
-type ApiSessionPolicyPartialUpdateJSONRequestBody = PatchedSessionTimeoutPolicyRequest
-
-// ApiSessionPolicyPartialUpdateFormdataRequestBody defines body for ApiSessionPolicyPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiSessionPolicyPartialUpdateFormdataRequestBody = PatchedSessionTimeoutPolicyRequest
-
-// ApiSessionPolicyPartialUpdateMultipartRequestBody defines body for ApiSessionPolicyPartialUpdate for multipart/form-data ContentType.
-type ApiSessionPolicyPartialUpdateMultipartRequestBody = PatchedSessionTimeoutPolicyRequest
-
-// ApiStoragesAzureCreateJSONRequestBody defines body for ApiStoragesAzureCreate for application/json ContentType.
-type ApiStoragesAzureCreateJSONRequestBody = AzureBlobImportStorageWriteRequest
-
-// ApiStoragesAzureCreateFormdataRequestBody defines body for ApiStoragesAzureCreate for application/x-www-form-urlencoded ContentType.
-type ApiStoragesAzureCreateFormdataRequestBody = AzureBlobImportStorageWriteRequest
-
-// ApiStoragesAzureCreateMultipartRequestBody defines body for ApiStoragesAzureCreate for multipart/form-data ContentType.
-type ApiStoragesAzureCreateMultipartRequestBody = AzureBlobImportStorageWriteRequest
-
-// ApiStoragesAzureValidateCreateJSONRequestBody defines body for ApiStoragesAzureValidateCreate for application/json ContentType.
-type ApiStoragesAzureValidateCreateJSONRequestBody = AzureBlobImportStorageValidateRequest
-
-// ApiStoragesAzureValidateCreateFormdataRequestBody defines body for ApiStoragesAzureValidateCreate for application/x-www-form-urlencoded ContentType.
-type ApiStoragesAzureValidateCreateFormdataRequestBody = AzureBlobImportStorageValidateRequest
-
-// ApiStoragesAzureValidateCreateMultipartRequestBody defines body for ApiStoragesAzureValidateCreate for multipart/form-data ContentType.
-type ApiStoragesAzureValidateCreateMultipartRequestBody = AzureBlobImportStorageValidateRequest
-
-// ApiStoragesAzurePartialUpdateJSONRequestBody defines body for ApiStoragesAzurePartialUpdate for application/json ContentType.
-type ApiStoragesAzurePartialUpdateJSONRequestBody = PatchedAzureBlobImportStorageWriteRequest
-
-// ApiStoragesAzurePartialUpdateFormdataRequestBody defines body for ApiStoragesAzurePartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiStoragesAzurePartialUpdateFormdataRequestBody = PatchedAzureBlobImportStorageWriteRequest
-
-// ApiStoragesAzurePartialUpdateMultipartRequestBody defines body for ApiStoragesAzurePartialUpdate for multipart/form-data ContentType.
-type ApiStoragesAzurePartialUpdateMultipartRequestBody = PatchedAzureBlobImportStorageWriteRequest
-
-// ApiStoragesAzureSpiCreateJSONRequestBody defines body for ApiStoragesAzureSpiCreate for application/json ContentType.
-type ApiStoragesAzureSpiCreateJSONRequestBody = AzureServicePrincipalImportStorageRequest
-
-// ApiStoragesAzureSpiCreateFormdataRequestBody defines body for ApiStoragesAzureSpiCreate for application/x-www-form-urlencoded ContentType.
-type ApiStoragesAzureSpiCreateFormdataRequestBody = AzureServicePrincipalImportStorageRequest
-
-// ApiStoragesAzureSpiCreateMultipartRequestBody defines body for ApiStoragesAzureSpiCreate for multipart/form-data ContentType.
-type ApiStoragesAzureSpiCreateMultipartRequestBody = AzureServicePrincipalImportStorageRequest
-
-// ApiStoragesAzureSpiValidateCreateJSONRequestBody defines body for ApiStoragesAzureSpiValidateCreate for application/json ContentType.
-type ApiStoragesAzureSpiValidateCreateJSONRequestBody = AzureServicePrincipalImportStorageRequest
-
-// ApiStoragesAzureSpiValidateCreateFormdataRequestBody defines body for ApiStoragesAzureSpiValidateCreate for application/x-www-form-urlencoded ContentType.
-type ApiStoragesAzureSpiValidateCreateFormdataRequestBody = AzureServicePrincipalImportStorageRequest
-
-// ApiStoragesAzureSpiValidateCreateMultipartRequestBody defines body for ApiStoragesAzureSpiValidateCreate for multipart/form-data ContentType.
-type ApiStoragesAzureSpiValidateCreateMultipartRequestBody = AzureServicePrincipalImportStorageRequest
-
-// ApiStoragesAzureSpiPartialUpdateJSONRequestBody defines body for ApiStoragesAzureSpiPartialUpdate for application/json ContentType.
-type ApiStoragesAzureSpiPartialUpdateJSONRequestBody = PatchedAzureServicePrincipalImportStorageRequest
-
-// ApiStoragesAzureSpiPartialUpdateFormdataRequestBody defines body for ApiStoragesAzureSpiPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiStoragesAzureSpiPartialUpdateFormdataRequestBody = PatchedAzureServicePrincipalImportStorageRequest

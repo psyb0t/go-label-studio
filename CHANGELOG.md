@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.0, 2026-12-01
+
+- Added the endpoint `POST /api/blueprints/{share_id}/create-project`. `Client` has `ApiBlueprintsCreateProjectCreate`, and `ClientWithResponses` has `ApiBlueprintsCreateProjectCreateWithResponse`. The package also adds `ApiBlueprintsCreateProjectCreateResponse`, `NewApiBlueprintsCreateProjectCreateRequest` and `ParseApiBlueprintsCreateProjectCreateResponse`. Both client interfaces gain the new methods.
+- Added the field `MaxExtraAnnotations`, a `*int`, to `AllRolesProjectList`, `LseProject`, `LseProjectResponse` and `PatchedLseProjectUpdateRequest`. It caps the extra annotations Low Agreement Resolution can add to a project. Null means no limit.
+- Added the field `OrderByRole` to the `Explore` and `Labeling` structs inside `DmColumnDefaults`. It holds `AN`, a `*[]string` with the Annotators' own column order. This changes the anonymous struct type of `DmColumnDefaults` on `AllRolesProjectList`, `LseProject`, `LseProjectCreate`, `LseProjectCreateRequest`, `LseProjectResponse` and `PatchedLseProjectUpdateRequest`. Code that assigns a named or literal struct of the old shape to these fields must be updated.
+- Updated the doc comments for `DmColumnDefaults` and `Order`. Several generated types and methods moved between generated files.
+
 ## v0.11.4, 2026-11-26
 
 - Added the fields `Start` and `End`, both `*time.Time`, to `ApiProjectsStatsMemberPerformanceRowsRetrieveParams`. They filter the member performance rows by an inclusive ISO 8601 date range and are passed together.

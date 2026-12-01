@@ -13,6 +13,74 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiStoragesExportS3PartialUpdateWithResponse Update export storage
+//
+// Update a specific S3 export storage connection.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/storages/export/s3/{id} (the `ApiStoragesExportS3PartialUpdate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3PartialUpdateWithResponse(ctx context.Context, id int, body ApiStoragesExportS3PartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3PartialUpdateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3PartialUpdate(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3PartialUpdateResponse(rsp)
+}
+
+// ApiStoragesExportS3PartialUpdateWithFormdataBodyWithResponse Update export storage
+//
+// Update a specific S3 export storage connection.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/storages/export/s3/{id} (the `ApiStoragesExportS3PartialUpdate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3PartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body ApiStoragesExportS3PartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3PartialUpdateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3PartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3PartialUpdateResponse(rsp)
+}
+
+// ApiStoragesExportS3SyncCreateWithResponse Sync export storage
+//
+// Sync tasks from an S3 export storage connection.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/s3/{id}/sync (the `ApiStoragesExportS3SyncCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3SyncCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3SyncCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3SyncCreate(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3SyncCreateResponse(rsp)
+}
+
+// ApiStoragesExportS3sListWithResponse ✨ List S3s export storage
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Get a list of all S3 export storage connections that were set up with IAM role access.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/storages/export/s3s (the `ApiStoragesExportS3sList` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3sListWithResponse(ctx context.Context, params *ApiStoragesExportS3sListParams, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3sListResponse, error) {
+	rsp, err := c.ApiStoragesExportS3sList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3sListResponse(rsp)
+}
+
 // ApiStoragesExportS3sCreateWithBodyWithResponse ✨ Create export storage
 //
 // <Card href="https://humansignal.com/goenterprise">
@@ -4183,6 +4251,22 @@ func ParseApiBlueprintsCreateProjectRetrieveResponse(rsp *http.Response) (*ApiBl
 	}
 
 	response := &ApiBlueprintsCreateProjectRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseApiBlueprintsCreateProjectCreateResponse parses an HTTP response from a ApiBlueprintsCreateProjectCreateWithResponse call
+func ParseApiBlueprintsCreateProjectCreateResponse(rsp *http.Response) (*ApiBlueprintsCreateProjectCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiBlueprintsCreateProjectCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}

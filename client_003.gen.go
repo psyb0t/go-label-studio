@@ -17,6 +17,114 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiLearningResourcesDestroy ✨ Delete a learning resource
+//
+// Corresponds with DELETE /api/learning-resources/{id}/ (the `ApiLearningResourcesDestroy` operationId).
+func (c *Client) ApiLearningResourcesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLearningResourcesDestroyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLearningResourcesRetrieve ✨ Get a learning resource
+//
+// Corresponds with GET /api/learning-resources/{id}/ (the `ApiLearningResourcesRetrieve` operationId).
+func (c *Client) ApiLearningResourcesRetrieve(ctx context.Context, id int, params *ApiLearningResourcesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLearningResourcesRetrieveRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLearningResourcesPartialUpdateWithBody ✨ Update a learning resource
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/learning-resources/{id}/ (the `ApiLearningResourcesPartialUpdate` operationId).
+func (c *Client) ApiLearningResourcesPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLearningResourcesPartialUpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLearningResourcesPartialUpdate ✨ Update a learning resource
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/learning-resources/{id}/ (the `ApiLearningResourcesPartialUpdate` operationId).
+func (c *Client) ApiLearningResourcesPartialUpdate(ctx context.Context, id int, body ApiLearningResourcesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLearningResourcesPartialUpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLearningResourcesPartialUpdateWithFormdataBody ✨ Update a learning resource
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Corresponds with PATCH /api/learning-resources/{id}/ (the `ApiLearningResourcesPartialUpdate` operationId).
+func (c *Client) ApiLearningResourcesPartialUpdateWithFormdataBody(ctx context.Context, id int, body ApiLearningResourcesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLearningResourcesPartialUpdateRequestWithFormdataBody(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLearningResourcesDuplicateCreateWithBody ✨ Duplicate a learning resource
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Create a copy of a learning resource.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/learning-resources/{id}/duplicate/ (the `ApiLearningResourcesDuplicateCreate` operationId).
+func (c *Client) ApiLearningResourcesDuplicateCreateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLearningResourcesDuplicateCreateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApiLearningResourcesDuplicateCreate ✨ Duplicate a learning resource
 //
 // <Card href="https://humansignal.com/goenterprise">
@@ -19921,108 +20029,6 @@ func NewApiAnnotationReviewsUpdateRequestWithBody(server string, id int, content
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewApiAnnotationsBulkDeleteCreateRequest calls the generic ApiAnnotationsBulkDeleteCreate builder with application/json body
-func NewApiAnnotationsBulkDeleteCreateRequest(server string, body ApiAnnotationsBulkDeleteCreateJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewApiAnnotationsBulkDeleteCreateRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewApiAnnotationsBulkDeleteCreateRequestWithFormdataBody calls the generic ApiAnnotationsBulkDeleteCreate builder with application/x-www-form-urlencoded body
-func NewApiAnnotationsBulkDeleteCreateRequestWithFormdataBody(server string, body ApiAnnotationsBulkDeleteCreateFormdataRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	bodyStr, err := runtime.MarshalForm(body, nil)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = strings.NewReader(bodyStr.Encode())
-	return NewApiAnnotationsBulkDeleteCreateRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
-}
-
-// NewApiAnnotationsBulkDeleteCreateRequestWithBody constructs an http.Request for the ApiAnnotationsBulkDeleteCreate method, with any body, and a specified content type
-func NewApiAnnotationsBulkDeleteCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/annotations/bulk-delete/")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewApiAnnotationsBulkCreateRequest calls the generic ApiAnnotationsBulkCreate builder with application/json body
-func NewApiAnnotationsBulkCreateRequest(server string, body ApiAnnotationsBulkCreateJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewApiAnnotationsBulkCreateRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewApiAnnotationsBulkCreateRequestWithFormdataBody calls the generic ApiAnnotationsBulkCreate builder with application/x-www-form-urlencoded body
-func NewApiAnnotationsBulkCreateRequestWithFormdataBody(server string, body ApiAnnotationsBulkCreateFormdataRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	bodyStr, err := runtime.MarshalForm(body, nil)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = strings.NewReader(bodyStr.Encode())
-	return NewApiAnnotationsBulkCreateRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
-}
-
-// NewApiAnnotationsBulkCreateRequestWithBody constructs an http.Request for the ApiAnnotationsBulkCreate method, with any body, and a specified content type
-func NewApiAnnotationsBulkCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/annotations/bulk/")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}

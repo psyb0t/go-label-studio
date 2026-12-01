@@ -15,6 +15,78 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiSamlSettingsValidateMetadataUrlCreateMultipartRequestBody defines body for ApiSamlSettingsValidateMetadataUrlCreate for multipart/form-data ContentType.
+type ApiSamlSettingsValidateMetadataUrlCreateMultipartRequestBody = ValidateSamlMetadataUrlRequestRequest
+
+// ApiScimSettingsCreateJSONRequestBody defines body for ApiScimSettingsCreate for application/json ContentType.
+type ApiScimSettingsCreateJSONRequestBody = ScimSettingsUpdateRequest
+
+// ApiScimSettingsCreateFormdataRequestBody defines body for ApiScimSettingsCreate for application/x-www-form-urlencoded ContentType.
+type ApiScimSettingsCreateFormdataRequestBody = ScimSettingsUpdateRequest
+
+// ApiScimSettingsCreateMultipartRequestBody defines body for ApiScimSettingsCreate for multipart/form-data ContentType.
+type ApiScimSettingsCreateMultipartRequestBody = ScimSettingsUpdateRequest
+
+// ApiSessionPolicyPartialUpdateJSONRequestBody defines body for ApiSessionPolicyPartialUpdate for application/json ContentType.
+type ApiSessionPolicyPartialUpdateJSONRequestBody = PatchedSessionTimeoutPolicyRequest
+
+// ApiSessionPolicyPartialUpdateFormdataRequestBody defines body for ApiSessionPolicyPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiSessionPolicyPartialUpdateFormdataRequestBody = PatchedSessionTimeoutPolicyRequest
+
+// ApiSessionPolicyPartialUpdateMultipartRequestBody defines body for ApiSessionPolicyPartialUpdate for multipart/form-data ContentType.
+type ApiSessionPolicyPartialUpdateMultipartRequestBody = PatchedSessionTimeoutPolicyRequest
+
+// ApiStoragesAzureCreateJSONRequestBody defines body for ApiStoragesAzureCreate for application/json ContentType.
+type ApiStoragesAzureCreateJSONRequestBody = AzureBlobImportStorageWriteRequest
+
+// ApiStoragesAzureCreateFormdataRequestBody defines body for ApiStoragesAzureCreate for application/x-www-form-urlencoded ContentType.
+type ApiStoragesAzureCreateFormdataRequestBody = AzureBlobImportStorageWriteRequest
+
+// ApiStoragesAzureCreateMultipartRequestBody defines body for ApiStoragesAzureCreate for multipart/form-data ContentType.
+type ApiStoragesAzureCreateMultipartRequestBody = AzureBlobImportStorageWriteRequest
+
+// ApiStoragesAzureValidateCreateJSONRequestBody defines body for ApiStoragesAzureValidateCreate for application/json ContentType.
+type ApiStoragesAzureValidateCreateJSONRequestBody = AzureBlobImportStorageValidateRequest
+
+// ApiStoragesAzureValidateCreateFormdataRequestBody defines body for ApiStoragesAzureValidateCreate for application/x-www-form-urlencoded ContentType.
+type ApiStoragesAzureValidateCreateFormdataRequestBody = AzureBlobImportStorageValidateRequest
+
+// ApiStoragesAzureValidateCreateMultipartRequestBody defines body for ApiStoragesAzureValidateCreate for multipart/form-data ContentType.
+type ApiStoragesAzureValidateCreateMultipartRequestBody = AzureBlobImportStorageValidateRequest
+
+// ApiStoragesAzurePartialUpdateJSONRequestBody defines body for ApiStoragesAzurePartialUpdate for application/json ContentType.
+type ApiStoragesAzurePartialUpdateJSONRequestBody = PatchedAzureBlobImportStorageWriteRequest
+
+// ApiStoragesAzurePartialUpdateFormdataRequestBody defines body for ApiStoragesAzurePartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiStoragesAzurePartialUpdateFormdataRequestBody = PatchedAzureBlobImportStorageWriteRequest
+
+// ApiStoragesAzurePartialUpdateMultipartRequestBody defines body for ApiStoragesAzurePartialUpdate for multipart/form-data ContentType.
+type ApiStoragesAzurePartialUpdateMultipartRequestBody = PatchedAzureBlobImportStorageWriteRequest
+
+// ApiStoragesAzureSpiCreateJSONRequestBody defines body for ApiStoragesAzureSpiCreate for application/json ContentType.
+type ApiStoragesAzureSpiCreateJSONRequestBody = AzureServicePrincipalImportStorageRequest
+
+// ApiStoragesAzureSpiCreateFormdataRequestBody defines body for ApiStoragesAzureSpiCreate for application/x-www-form-urlencoded ContentType.
+type ApiStoragesAzureSpiCreateFormdataRequestBody = AzureServicePrincipalImportStorageRequest
+
+// ApiStoragesAzureSpiCreateMultipartRequestBody defines body for ApiStoragesAzureSpiCreate for multipart/form-data ContentType.
+type ApiStoragesAzureSpiCreateMultipartRequestBody = AzureServicePrincipalImportStorageRequest
+
+// ApiStoragesAzureSpiValidateCreateJSONRequestBody defines body for ApiStoragesAzureSpiValidateCreate for application/json ContentType.
+type ApiStoragesAzureSpiValidateCreateJSONRequestBody = AzureServicePrincipalImportStorageRequest
+
+// ApiStoragesAzureSpiValidateCreateFormdataRequestBody defines body for ApiStoragesAzureSpiValidateCreate for application/x-www-form-urlencoded ContentType.
+type ApiStoragesAzureSpiValidateCreateFormdataRequestBody = AzureServicePrincipalImportStorageRequest
+
+// ApiStoragesAzureSpiValidateCreateMultipartRequestBody defines body for ApiStoragesAzureSpiValidateCreate for multipart/form-data ContentType.
+type ApiStoragesAzureSpiValidateCreateMultipartRequestBody = AzureServicePrincipalImportStorageRequest
+
+// ApiStoragesAzureSpiPartialUpdateJSONRequestBody defines body for ApiStoragesAzureSpiPartialUpdate for application/json ContentType.
+type ApiStoragesAzureSpiPartialUpdateJSONRequestBody = PatchedAzureServicePrincipalImportStorageRequest
+
+// ApiStoragesAzureSpiPartialUpdateFormdataRequestBody defines body for ApiStoragesAzureSpiPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiStoragesAzureSpiPartialUpdateFormdataRequestBody = PatchedAzureServicePrincipalImportStorageRequest
+
 // ApiStoragesAzureSpiPartialUpdateMultipartRequestBody defines body for ApiStoragesAzureSpiPartialUpdate for multipart/form-data ContentType.
 type ApiStoragesAzureSpiPartialUpdateMultipartRequestBody = PatchedAzureServicePrincipalImportStorageRequest
 
@@ -3167,12 +3239,19 @@ type ClientInterface interface {
 	// Corresponds with PATCH /api/blueprints/{id}/ (the `ApiBlueprintsPartialUpdate` operationId).
 	ApiBlueprintsPartialUpdateWithFormdataBody(ctx context.Context, id int, body ApiBlueprintsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ApiBlueprintsCreateProjectRetrieve Create project from blueprint
+	// ApiBlueprintsCreateProjectRetrieve Confirm creating project from blueprint
 	//
-	// Create a new project from an existing blueprint. On success, user is redirected to the new project with a 302.
+	// Render a CSRF-protected confirmation page for creating a project from a blueprint, or redirect unauthenticated visitors to trial signup. Never mutates server state.
 	//
 	// Corresponds with GET /api/blueprints/{share_id}/create-project (the `ApiBlueprintsCreateProjectRetrieve` operationId).
 	ApiBlueprintsCreateProjectRetrieve(ctx context.Context, shareId string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiBlueprintsCreateProjectCreate Create project from blueprint
+	//
+	// Create a new project from an existing blueprint. Requires a valid CSRF token and redirects to the new project with a 302.
+	//
+	// Corresponds with POST /api/blueprints/{share_id}/create-project (the `ApiBlueprintsCreateProjectCreate` operationId).
+	ApiBlueprintsCreateProjectCreate(ctx context.Context, shareId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApiCommentsList ✨ List comments
 	//
@@ -16306,13 +16385,30 @@ func (c *Client) ApiBlueprintsPartialUpdateWithFormdataBody(ctx context.Context,
 	return c.Client.Do(req)
 }
 
-// ApiBlueprintsCreateProjectRetrieve Create project from blueprint
+// ApiBlueprintsCreateProjectRetrieve Confirm creating project from blueprint
 //
-// Create a new project from an existing blueprint. On success, user is redirected to the new project with a 302.
+// Render a CSRF-protected confirmation page for creating a project from a blueprint, or redirect unauthenticated visitors to trial signup. Never mutates server state.
 //
 // Corresponds with GET /api/blueprints/{share_id}/create-project (the `ApiBlueprintsCreateProjectRetrieve` operationId).
 func (c *Client) ApiBlueprintsCreateProjectRetrieve(ctx context.Context, shareId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiBlueprintsCreateProjectRetrieveRequest(c.Server, shareId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiBlueprintsCreateProjectCreate Create project from blueprint
+//
+// Create a new project from an existing blueprint. Requires a valid CSRF token and redirects to the new project with a 302.
+//
+// Corresponds with POST /api/blueprints/{share_id}/create-project (the `ApiBlueprintsCreateProjectCreate` operationId).
+func (c *Client) ApiBlueprintsCreateProjectCreate(ctx context.Context, shareId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiBlueprintsCreateProjectCreateRequest(c.Server, shareId)
 	if err != nil {
 		return nil, err
 	}
@@ -19912,114 +20008,6 @@ func (c *Client) ApiLearningResourcesCountsRetrieve(ctx context.Context, params 
 // Corresponds with POST /api/learning-resources/import/ (the `ApiLearningResourcesImportCreate` operationId).
 func (c *Client) ApiLearningResourcesImportCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiLearningResourcesImportCreateRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesDestroy ✨ Delete a learning resource
-//
-// Corresponds with DELETE /api/learning-resources/{id}/ (the `ApiLearningResourcesDestroy` operationId).
-func (c *Client) ApiLearningResourcesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesDestroyRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesRetrieve ✨ Get a learning resource
-//
-// Corresponds with GET /api/learning-resources/{id}/ (the `ApiLearningResourcesRetrieve` operationId).
-func (c *Client) ApiLearningResourcesRetrieve(ctx context.Context, id int, params *ApiLearningResourcesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesRetrieveRequest(c.Server, id, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesPartialUpdateWithBody ✨ Update a learning resource
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /api/learning-resources/{id}/ (the `ApiLearningResourcesPartialUpdate` operationId).
-func (c *Client) ApiLearningResourcesPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesPartialUpdateRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesPartialUpdate ✨ Update a learning resource
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /api/learning-resources/{id}/ (the `ApiLearningResourcesPartialUpdate` operationId).
-func (c *Client) ApiLearningResourcesPartialUpdate(ctx context.Context, id int, body ApiLearningResourcesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesPartialUpdateRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesPartialUpdateWithFormdataBody ✨ Update a learning resource
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Corresponds with PATCH /api/learning-resources/{id}/ (the `ApiLearningResourcesPartialUpdate` operationId).
-func (c *Client) ApiLearningResourcesPartialUpdateWithFormdataBody(ctx context.Context, id int, body ApiLearningResourcesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesPartialUpdateRequestWithFormdataBody(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesDuplicateCreateWithBody ✨ Duplicate a learning resource
-//
-// <Card href="https://humansignal.com/goenterprise">
-//
-//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
-//	    <p style="margin-top: 10px; font-size: 14px;">
-//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
-//	    </p>
-//	</Card>
-//
-// Create a copy of a learning resource.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/learning-resources/{id}/duplicate/ (the `ApiLearningResourcesDuplicateCreate` operationId).
-func (c *Client) ApiLearningResourcesDuplicateCreateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesDuplicateCreateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
 		return nil, err
 	}
