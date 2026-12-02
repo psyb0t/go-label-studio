@@ -2797,6 +2797,9 @@ type AllRolesProjectList struct {
 	CustomInterfaceCompiled *string     `json:"custom_interface_compiled,omitempty"`
 	CustomInterfaceParams   interface{} `json:"custom_interface_params,omitempty"`
 
+	// CustomInterfaceRuntimeContractEra Runtime contract era for the project custom interface (defaults to 1 when unstamped).
+	CustomInterfaceRuntimeContractEra *int `json:"custom_interface_runtime_contract_era,omitempty"`
+
 	// CustomScript Plugins
 	CustomScript *string `json:"custom_script,omitempty"`
 
@@ -5313,6 +5316,40 @@ type DefaultRole struct {
 // * `AN` - Annotator
 // * `NO` - Not Activated
 type DefaultRoleDefaultRoleEnum string
+
+// DeprecationDiagnosticResource defines model for DeprecationDiagnosticResource.
+type DeprecationDiagnosticResource struct {
+	Id                 int      `json:"id"`
+	LegacyAliases      []string `json:"legacy_aliases"`
+	OrganizationId     *int     `json:"organization_id"`
+	RuntimeContractEra int      `json:"runtime_contract_era"`
+	StyleHazards       []string `json:"style_hazards"`
+	Title              string   `json:"title"`
+	Unstamped          bool     `json:"unstamped"`
+}
+
+// DeprecationDiagnosticSummary defines model for DeprecationDiagnosticSummary.
+type DeprecationDiagnosticSummary struct {
+	CurrentEra                   int            `json:"current_era"`
+	Era1Blueprints               int            `json:"era1_blueprints"`
+	Era1Interfaces               int            `json:"era1_interfaces"`
+	Era1Projects                 int            `json:"era1_projects"`
+	Era2Blueprints               int            `json:"era2_blueprints"`
+	Era2Interfaces               int            `json:"era2_interfaces"`
+	Era2Projects                 int            `json:"era2_projects"`
+	RecommendedMinOnpremReleases int            `json:"recommended_min_onprem_releases"`
+	ShimCounts                   map[string]int `json:"shim_counts"`
+	TotalEra1Resources           int            `json:"total_era1_resources"`
+}
+
+// DeprecationDiagnosticsResponse defines model for DeprecationDiagnosticsResponse.
+type DeprecationDiagnosticsResponse struct {
+	Blueprints     []DeprecationDiagnosticResource `json:"blueprints"`
+	Interfaces     []DeprecationDiagnosticResource `json:"interfaces"`
+	OrganizationId *int                            `json:"organization_id"`
+	Projects       []DeprecationDiagnosticResource `json:"projects"`
+	Summary        DeprecationDiagnosticSummary    `json:"summary"`
+}
 
 // Dimension Serializer for Dimension model.
 //
@@ -8013,9 +8050,12 @@ type LseInterface struct {
 	// OutputSchema JSON Schema declaring the annotation output fields this interface produces (for Prompter/auto-labeling)
 	OutputSchema  interface{} `json:"output_schema,omitempty"`
 	ProjectsCount *int        `json:"projects_count,omitempty"`
-	Scenarios     *string     `json:"scenarios,omitempty"`
-	Title         string      `json:"title"`
-	UpdatedAt     *time.Time  `json:"updated_at,omitempty"`
+
+	// RuntimeContractEra Runtime contract era stamped on this interface (defaults to 1 when unstamped).
+	RuntimeContractEra *int       `json:"runtime_contract_era,omitempty"`
+	Scenarios          *string    `json:"scenarios,omitempty"`
+	Title              string     `json:"title"`
+	UpdatedAt          *time.Time `json:"updated_at,omitempty"`
 
 	// Versions Code version history
 	Versions  interface{} `json:"versions,omitempty"`
@@ -8110,8 +8150,11 @@ type LseInterfaceList struct {
 	ProjectsCount *int        `json:"projects_count,omitempty"`
 
 	// PublishedVersionsCount Number of published versions for list cards (derived from versions JSON)
-	PublishedVersionsCount *int   `json:"published_versions_count,omitempty"`
-	Title                  string `json:"title"`
+	PublishedVersionsCount *int `json:"published_versions_count,omitempty"`
+
+	// RuntimeContractEra Runtime contract era stamped on this interface (defaults to 1 when unstamped).
+	RuntimeContractEra *int   `json:"runtime_contract_era,omitempty"`
+	Title              string `json:"title"`
 
 	// TypeName CamelCase screen component name for list cards (derived from code)
 	TypeName  *string                   `json:"type_name,omitempty"`
@@ -8406,6 +8449,9 @@ type LseProject struct {
 	CustomInterfaceCompiled *string     `json:"custom_interface_compiled,omitempty"`
 	CustomInterfaceParams   interface{} `json:"custom_interface_params,omitempty"`
 
+	// CustomInterfaceRuntimeContractEra Runtime contract era for the project custom interface (defaults to 1 when unstamped).
+	CustomInterfaceRuntimeContractEra *int `json:"custom_interface_runtime_contract_era,omitempty"`
+
 	// CustomScript Plugins
 	CustomScript *string `json:"custom_script,omitempty"`
 
@@ -8685,6 +8731,9 @@ type LseProjectCreate struct {
 	CustomInterfaceCode     *string     `json:"custom_interface_code,omitempty"`
 	CustomInterfaceCompiled *string     `json:"custom_interface_compiled,omitempty"`
 	CustomInterfaceParams   interface{} `json:"custom_interface_params,omitempty"`
+
+	// CustomInterfaceRuntimeContractEra Runtime contract era for the project custom interface (defaults to 1 when unstamped).
+	CustomInterfaceRuntimeContractEra *int `json:"custom_interface_runtime_contract_era,omitempty"`
 
 	// Description Description (Public)
 	Description *string `json:"description,omitempty"`
@@ -9062,6 +9111,9 @@ type LseProjectResponse struct {
 	CustomInterfaceCode     *string     `json:"custom_interface_code,omitempty"`
 	CustomInterfaceCompiled *string     `json:"custom_interface_compiled,omitempty"`
 	CustomInterfaceParams   interface{} `json:"custom_interface_params,omitempty"`
+
+	// CustomInterfaceRuntimeContractEra Runtime contract era for the project custom interface (defaults to 1 when unstamped).
+	CustomInterfaceRuntimeContractEra *int `json:"custom_interface_runtime_contract_era,omitempty"`
 
 	// CustomScript Plugins
 	CustomScript *string `json:"custom_script,omitempty"`
@@ -19958,54 +20010,3 @@ type ApiPromptsVersionsFewShotExamplesPartialUpdateFormdataRequestBody = Patched
 
 // ApiPromptsVersionsFewShotExamplesPartialUpdateMultipartRequestBody defines body for ApiPromptsVersionsFewShotExamplesPartialUpdate for multipart/form-data ContentType.
 type ApiPromptsVersionsFewShotExamplesPartialUpdateMultipartRequestBody = PatchedFewShotExampleRequest
-
-// ApiPromptsVersionsInferenceRunsCreateJSONRequestBody defines body for ApiPromptsVersionsInferenceRunsCreate for application/json ContentType.
-type ApiPromptsVersionsInferenceRunsCreateJSONRequestBody = ModelRunRequestRequest
-
-// ApiPromptsVersionsInferenceRunsCreateFormdataRequestBody defines body for ApiPromptsVersionsInferenceRunsCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsInferenceRunsCreateFormdataRequestBody = ModelRunRequestRequest
-
-// ApiPromptsVersionsInferenceRunsCreateMultipartRequestBody defines body for ApiPromptsVersionsInferenceRunsCreate for multipart/form-data ContentType.
-type ApiPromptsVersionsInferenceRunsCreateMultipartRequestBody = ModelRunRequestRequest
-
-// ApiPromptsVersionsRefineCreateJSONRequestBody defines body for ApiPromptsVersionsRefineCreate for application/json ContentType.
-type ApiPromptsVersionsRefineCreateJSONRequestBody = RefinePromptRequestRequest
-
-// ApiPromptsVersionsRefineCreateFormdataRequestBody defines body for ApiPromptsVersionsRefineCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsRefineCreateFormdataRequestBody = RefinePromptRequestRequest
-
-// ApiPromptsVersionsRefineCreateMultipartRequestBody defines body for ApiPromptsVersionsRefineCreate for multipart/form-data ContentType.
-type ApiPromptsVersionsRefineCreateMultipartRequestBody = RefinePromptRequestRequest
-
-// ApiPromptsVersionsTryTaskCreateJSONRequestBody defines body for ApiPromptsVersionsTryTaskCreate for application/json ContentType.
-type ApiPromptsVersionsTryTaskCreateJSONRequestBody = TryTaskRequestRequest
-
-// ApiPromptsVersionsTryTaskCreateFormdataRequestBody defines body for ApiPromptsVersionsTryTaskCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsTryTaskCreateFormdataRequestBody = TryTaskRequestRequest
-
-// ApiPromptsVersionsTryTaskCreateMultipartRequestBody defines body for ApiPromptsVersionsTryTaskCreate for multipart/form-data ContentType.
-type ApiPromptsVersionsTryTaskCreateMultipartRequestBody = TryTaskRequestRequest
-
-// ApiSamlSettingsCreateJSONRequestBody defines body for ApiSamlSettingsCreate for application/json ContentType.
-type ApiSamlSettingsCreateJSONRequestBody = SamlSettingsUpdateRequest
-
-// ApiSamlSettingsCreateFormdataRequestBody defines body for ApiSamlSettingsCreate for application/x-www-form-urlencoded ContentType.
-type ApiSamlSettingsCreateFormdataRequestBody = SamlSettingsUpdateRequest
-
-// ApiSamlSettingsCreateMultipartRequestBody defines body for ApiSamlSettingsCreate for multipart/form-data ContentType.
-type ApiSamlSettingsCreateMultipartRequestBody = SamlSettingsUpdateRequest
-
-// ApiSamlSettingsValidateDomainCreateJSONRequestBody defines body for ApiSamlSettingsValidateDomainCreate for application/json ContentType.
-type ApiSamlSettingsValidateDomainCreateJSONRequestBody = ValidateSamlDomainRequestRequest
-
-// ApiSamlSettingsValidateDomainCreateFormdataRequestBody defines body for ApiSamlSettingsValidateDomainCreate for application/x-www-form-urlencoded ContentType.
-type ApiSamlSettingsValidateDomainCreateFormdataRequestBody = ValidateSamlDomainRequestRequest
-
-// ApiSamlSettingsValidateDomainCreateMultipartRequestBody defines body for ApiSamlSettingsValidateDomainCreate for multipart/form-data ContentType.
-type ApiSamlSettingsValidateDomainCreateMultipartRequestBody = ValidateSamlDomainRequestRequest
-
-// ApiSamlSettingsValidateMetadataUrlCreateJSONRequestBody defines body for ApiSamlSettingsValidateMetadataUrlCreate for application/json ContentType.
-type ApiSamlSettingsValidateMetadataUrlCreateJSONRequestBody = ValidateSamlMetadataUrlRequestRequest
-
-// ApiSamlSettingsValidateMetadataUrlCreateFormdataRequestBody defines body for ApiSamlSettingsValidateMetadataUrlCreate for application/x-www-form-urlencoded ContentType.
-type ApiSamlSettingsValidateMetadataUrlCreateFormdataRequestBody = ValidateSamlMetadataUrlRequestRequest

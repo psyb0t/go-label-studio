@@ -15,6 +15,57 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiPromptsVersionsInferenceRunsCreateJSONRequestBody defines body for ApiPromptsVersionsInferenceRunsCreate for application/json ContentType.
+type ApiPromptsVersionsInferenceRunsCreateJSONRequestBody = ModelRunRequestRequest
+
+// ApiPromptsVersionsInferenceRunsCreateFormdataRequestBody defines body for ApiPromptsVersionsInferenceRunsCreate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsInferenceRunsCreateFormdataRequestBody = ModelRunRequestRequest
+
+// ApiPromptsVersionsInferenceRunsCreateMultipartRequestBody defines body for ApiPromptsVersionsInferenceRunsCreate for multipart/form-data ContentType.
+type ApiPromptsVersionsInferenceRunsCreateMultipartRequestBody = ModelRunRequestRequest
+
+// ApiPromptsVersionsRefineCreateJSONRequestBody defines body for ApiPromptsVersionsRefineCreate for application/json ContentType.
+type ApiPromptsVersionsRefineCreateJSONRequestBody = RefinePromptRequestRequest
+
+// ApiPromptsVersionsRefineCreateFormdataRequestBody defines body for ApiPromptsVersionsRefineCreate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsRefineCreateFormdataRequestBody = RefinePromptRequestRequest
+
+// ApiPromptsVersionsRefineCreateMultipartRequestBody defines body for ApiPromptsVersionsRefineCreate for multipart/form-data ContentType.
+type ApiPromptsVersionsRefineCreateMultipartRequestBody = RefinePromptRequestRequest
+
+// ApiPromptsVersionsTryTaskCreateJSONRequestBody defines body for ApiPromptsVersionsTryTaskCreate for application/json ContentType.
+type ApiPromptsVersionsTryTaskCreateJSONRequestBody = TryTaskRequestRequest
+
+// ApiPromptsVersionsTryTaskCreateFormdataRequestBody defines body for ApiPromptsVersionsTryTaskCreate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsTryTaskCreateFormdataRequestBody = TryTaskRequestRequest
+
+// ApiPromptsVersionsTryTaskCreateMultipartRequestBody defines body for ApiPromptsVersionsTryTaskCreate for multipart/form-data ContentType.
+type ApiPromptsVersionsTryTaskCreateMultipartRequestBody = TryTaskRequestRequest
+
+// ApiSamlSettingsCreateJSONRequestBody defines body for ApiSamlSettingsCreate for application/json ContentType.
+type ApiSamlSettingsCreateJSONRequestBody = SamlSettingsUpdateRequest
+
+// ApiSamlSettingsCreateFormdataRequestBody defines body for ApiSamlSettingsCreate for application/x-www-form-urlencoded ContentType.
+type ApiSamlSettingsCreateFormdataRequestBody = SamlSettingsUpdateRequest
+
+// ApiSamlSettingsCreateMultipartRequestBody defines body for ApiSamlSettingsCreate for multipart/form-data ContentType.
+type ApiSamlSettingsCreateMultipartRequestBody = SamlSettingsUpdateRequest
+
+// ApiSamlSettingsValidateDomainCreateJSONRequestBody defines body for ApiSamlSettingsValidateDomainCreate for application/json ContentType.
+type ApiSamlSettingsValidateDomainCreateJSONRequestBody = ValidateSamlDomainRequestRequest
+
+// ApiSamlSettingsValidateDomainCreateFormdataRequestBody defines body for ApiSamlSettingsValidateDomainCreate for application/x-www-form-urlencoded ContentType.
+type ApiSamlSettingsValidateDomainCreateFormdataRequestBody = ValidateSamlDomainRequestRequest
+
+// ApiSamlSettingsValidateDomainCreateMultipartRequestBody defines body for ApiSamlSettingsValidateDomainCreate for multipart/form-data ContentType.
+type ApiSamlSettingsValidateDomainCreateMultipartRequestBody = ValidateSamlDomainRequestRequest
+
+// ApiSamlSettingsValidateMetadataUrlCreateJSONRequestBody defines body for ApiSamlSettingsValidateMetadataUrlCreate for application/json ContentType.
+type ApiSamlSettingsValidateMetadataUrlCreateJSONRequestBody = ValidateSamlMetadataUrlRequestRequest
+
+// ApiSamlSettingsValidateMetadataUrlCreateFormdataRequestBody defines body for ApiSamlSettingsValidateMetadataUrlCreate for application/x-www-form-urlencoded ContentType.
+type ApiSamlSettingsValidateMetadataUrlCreateFormdataRequestBody = ValidateSamlMetadataUrlRequestRequest
+
 // ApiSamlSettingsValidateMetadataUrlCreateMultipartRequestBody defines body for ApiSamlSettingsValidateMetadataUrlCreate for multipart/form-data ContentType.
 type ApiSamlSettingsValidateMetadataUrlCreateMultipartRequestBody = ValidateSamlMetadataUrlRequestRequest
 
@@ -4336,6 +4387,19 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/interfaces/classic-replacements/ (the `ApiInterfacesClassicReplacementsRetrieve` operationId).
 	ApiInterfacesClassicReplacementsRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiInterfacesDeprecationDiagnosticsRetrieve ✨ Inspect Era-1 interface deprecation readiness
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Read-only inventory of saved Interfaces, active Projects, and Blueprints in the current organization that still rely on the Era-1 compatibility contract.
+	//
+	// Corresponds with GET /api/interfaces/deprecation-diagnostics/ (the `ApiInterfacesDeprecationDiagnosticsRetrieve` operationId).
+	ApiInterfacesDeprecationDiagnosticsRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApiInterfacesDestroy ✨ Delete a saved interface
 	//
@@ -18531,6 +18595,31 @@ func (c *Client) ApiInterfacesClassicReplacementsRetrieve(ctx context.Context, r
 	return c.Client.Do(req)
 }
 
+// ApiInterfacesDeprecationDiagnosticsRetrieve ✨ Inspect Era-1 interface deprecation readiness
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Read-only inventory of saved Interfaces, active Projects, and Blueprints in the current organization that still rely on the Era-1 compatibility contract.
+//
+// Corresponds with GET /api/interfaces/deprecation-diagnostics/ (the `ApiInterfacesDeprecationDiagnosticsRetrieve` operationId).
+func (c *Client) ApiInterfacesDeprecationDiagnosticsRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiInterfacesDeprecationDiagnosticsRetrieveRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApiInterfacesDestroy ✨ Delete a saved interface
 //
 // <Card href="https://humansignal.com/goenterprise">
@@ -19922,92 +20011,6 @@ func (c *Client) ApiLearningResourcesList(ctx context.Context, params *ApiLearni
 // Corresponds with POST /api/learning-resources/ (the `ApiLearningResourcesCreate` operationId).
 func (c *Client) ApiLearningResourcesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiLearningResourcesCreateRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesCreate ✨ Create a learning resource
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/learning-resources/ (the `ApiLearningResourcesCreate` operationId).
-func (c *Client) ApiLearningResourcesCreate(ctx context.Context, body ApiLearningResourcesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesCreateRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesCreateWithFormdataBody ✨ Create a learning resource
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Corresponds with POST /api/learning-resources/ (the `ApiLearningResourcesCreate` operationId).
-func (c *Client) ApiLearningResourcesCreateWithFormdataBody(ctx context.Context, body ApiLearningResourcesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesCreateRequestWithFormdataBody(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesCountsRetrieve ✨ Batch learning resource counts
-//
-// <Card href="https://humansignal.com/goenterprise">
-//
-//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
-//	    <p style="margin-top: 10px; font-size: 14px;">
-//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
-//	    </p>
-//	</Card>
-//
-// Return page and learner progress counts for up to 100 learning resource ids (same org/workspace scope as list).
-//
-// Corresponds with GET /api/learning-resources/counts/ (the `ApiLearningResourcesCountsRetrieve` operationId).
-func (c *Client) ApiLearningResourcesCountsRetrieve(ctx context.Context, params *ApiLearningResourcesCountsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesCountsRetrieveRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesImportCreateWithBody ✨ Import a learning resource
-//
-// <Card href="https://humansignal.com/goenterprise">
-//
-//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
-//	    <p style="margin-top: 10px; font-size: 14px;">
-//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
-//	    </p>
-//	</Card>
-//
-// Create an unpublished course in a workspace from an exported course file: the JSON payload, or the zip bundle that also carries its files. Files in a bundle become the new course's own assets. Other asset ids are only valid in the organization and instance the file was exported from. In that case asset URLs are kept and `unresolved_asset_ids` lists the ones that do not exist in this organization. For any other file (another organization or instance, or no source recorded) every asset id that is not bundled is listed as unresolved and its URL is detached so it cannot resolve to an asset here.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/learning-resources/import/ (the `ApiLearningResourcesImportCreate` operationId).
-func (c *Client) ApiLearningResourcesImportCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesImportCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}

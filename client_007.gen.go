@@ -12,6 +12,47 @@ import (
 )
 
 // StatusCode returns HTTPResponse.StatusCode
+func (r ApiStoragesGcswifListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiStoragesGcswifListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApiStoragesGcswifCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *GCSWIFImportStorage
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r ApiStoragesGcswifCreateResponse) GetJSON201() *GCSWIFImportStorage {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiStoragesGcswifCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiStoragesGcswifCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
 func (r ApiStoragesGcswifCreateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
@@ -6079,6 +6120,29 @@ func (c *ClientWithResponses) ApiInterfacesClassicReplacementsRetrieveWithRespon
 		return nil, err
 	}
 	return ParseApiInterfacesClassicReplacementsRetrieveResponse(rsp)
+}
+
+// ApiInterfacesDeprecationDiagnosticsRetrieveWithResponse ✨ Inspect Era-1 interface deprecation readiness
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Read-only inventory of saved Interfaces, active Projects, and Blueprints in the current organization that still rely on the Era-1 compatibility contract.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/interfaces/deprecation-diagnostics/ (the `ApiInterfacesDeprecationDiagnosticsRetrieve` operationId).
+func (c *ClientWithResponses) ApiInterfacesDeprecationDiagnosticsRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ApiInterfacesDeprecationDiagnosticsRetrieveResponse, error) {
+	rsp, err := c.ApiInterfacesDeprecationDiagnosticsRetrieve(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiInterfacesDeprecationDiagnosticsRetrieveResponse(rsp)
 }
 
 // ApiInterfacesDestroyWithResponse ✨ Delete a saved interface
@@ -19951,64 +20015,4 @@ func (c *ClientWithResponses) ApiStoragesExportS3ValidateCreateWithResponse(ctx 
 		return nil, err
 	}
 	return ParseApiStoragesExportS3ValidateCreateResponse(rsp)
-}
-
-// ApiStoragesExportS3ValidateCreateWithFormdataBodyWithResponse Validate export storage
-//
-// Validate a specific S3 export storage connection.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/s3/validate (the `ApiStoragesExportS3ValidateCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3ValidateCreateWithFormdataBodyWithResponse(ctx context.Context, body ApiStoragesExportS3ValidateCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3ValidateCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportS3ValidateCreateWithFormdataBody(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3ValidateCreateResponse(rsp)
-}
-
-// ApiStoragesExportS3DestroyWithResponse Delete export storage
-//
-// Delete a specific S3 export storage connection.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/storages/export/s3/{id} (the `ApiStoragesExportS3Destroy` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3DestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3DestroyResponse, error) {
-	rsp, err := c.ApiStoragesExportS3Destroy(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3DestroyResponse(rsp)
-}
-
-// ApiStoragesExportS3RetrieveWithResponse Get export storage
-//
-// Get a specific S3 export storage connection.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/storages/export/s3/{id} (the `ApiStoragesExportS3Retrieve` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3RetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3RetrieveResponse, error) {
-	rsp, err := c.ApiStoragesExportS3Retrieve(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3RetrieveResponse(rsp)
-}
-
-// ApiStoragesExportS3PartialUpdateWithBodyWithResponse Update export storage
-//
-// Update a specific S3 export storage connection.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/storages/export/s3/{id} (the `ApiStoragesExportS3PartialUpdate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3PartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3PartialUpdateResponse, error) {
-	rsp, err := c.ApiStoragesExportS3PartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3PartialUpdateResponse(rsp)
 }

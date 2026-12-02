@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.1, 2026-12-02
+
+- Added the endpoint `GET /api/interfaces/deprecation-diagnostics/`. `Client` has `ApiInterfacesDeprecationDiagnosticsRetrieve`, and `ClientWithResponses` has `ApiInterfacesDeprecationDiagnosticsRetrieveWithResponse`. The package also adds `ApiInterfacesDeprecationDiagnosticsRetrieveResponse`, `NewApiInterfacesDeprecationDiagnosticsRetrieveRequest` and `ParseApiInterfacesDeprecationDiagnosticsRetrieveResponse`.
+- Added the models `DeprecationDiagnosticsResponse`, `DeprecationDiagnosticSummary` and `DeprecationDiagnosticResource`.
+- Added the field `RuntimeContractEra`, a `*int`, to `LseInterface` and `LseInterfaceList`.
+- Added the field `CustomInterfaceRuntimeContractEra`, a `*int`, to `AllRolesProjectList`, `LseProject`, `LseProjectCreate` and `LseProjectResponse`. Both fields default to 1 when unstamped.
+- Added the matching methods to `ClientInterface` and `ClientWithResponsesInterface`. Code that calls the clients is unaffected, but a custom type that implements either interface must add them.
+- Several generated types and methods moved between generated files. Their names and signatures are unchanged.
+
 ## v0.12.0, 2026-12-01
 
 - Added the endpoint `POST /api/blueprints/{share_id}/create-project`. `Client` has `ApiBlueprintsCreateProjectCreate`, and `ClientWithResponses` has `ApiBlueprintsCreateProjectCreateWithResponse`. The package also adds `ApiBlueprintsCreateProjectCreateResponse`, `NewApiBlueprintsCreateProjectCreateRequest` and `ParseApiBlueprintsCreateProjectCreateResponse`. Both client interfaces gain the new methods.

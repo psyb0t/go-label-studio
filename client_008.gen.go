@@ -13,6 +13,66 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiStoragesExportS3ValidateCreateWithFormdataBodyWithResponse Validate export storage
+//
+// Validate a specific S3 export storage connection.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/s3/validate (the `ApiStoragesExportS3ValidateCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3ValidateCreateWithFormdataBodyWithResponse(ctx context.Context, body ApiStoragesExportS3ValidateCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3ValidateCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3ValidateCreateWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3ValidateCreateResponse(rsp)
+}
+
+// ApiStoragesExportS3DestroyWithResponse Delete export storage
+//
+// Delete a specific S3 export storage connection.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/storages/export/s3/{id} (the `ApiStoragesExportS3Destroy` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3DestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3DestroyResponse, error) {
+	rsp, err := c.ApiStoragesExportS3Destroy(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3DestroyResponse(rsp)
+}
+
+// ApiStoragesExportS3RetrieveWithResponse Get export storage
+//
+// Get a specific S3 export storage connection.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/storages/export/s3/{id} (the `ApiStoragesExportS3Retrieve` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3RetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3RetrieveResponse, error) {
+	rsp, err := c.ApiStoragesExportS3Retrieve(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3RetrieveResponse(rsp)
+}
+
+// ApiStoragesExportS3PartialUpdateWithBodyWithResponse Update export storage
+//
+// Update a specific S3 export storage connection.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/storages/export/s3/{id} (the `ApiStoragesExportS3PartialUpdate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3PartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3PartialUpdateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3PartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3PartialUpdateResponse(rsp)
+}
+
 // ApiStoragesExportS3PartialUpdateWithResponse Update export storage
 //
 // Update a specific S3 export storage connection.
@@ -6000,6 +6060,32 @@ func ParseApiInterfacesClassicReplacementsRetrieveResponse(rsp *http.Response) (
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest map[string]interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApiInterfacesDeprecationDiagnosticsRetrieveResponse parses an HTTP response from a ApiInterfacesDeprecationDiagnosticsRetrieveWithResponse call
+func ParseApiInterfacesDeprecationDiagnosticsRetrieveResponse(rsp *http.Response) (*ApiInterfacesDeprecationDiagnosticsRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiInterfacesDeprecationDiagnosticsRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DeprecationDiagnosticsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
