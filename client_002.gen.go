@@ -15,6 +15,72 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiPromptsDuplicateCreateMultipartRequestBody defines body for ApiPromptsDuplicateCreate for multipart/form-data ContentType.
+type ApiPromptsDuplicateCreateMultipartRequestBody = ModelInterfaceRequest
+
+// ApiPromptsVersionsCreateJSONRequestBody defines body for ApiPromptsVersionsCreate for application/json ContentType.
+type ApiPromptsVersionsCreateJSONRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsCreateFormdataRequestBody defines body for ApiPromptsVersionsCreate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsCreateFormdataRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsCreateMultipartRequestBody defines body for ApiPromptsVersionsCreate for multipart/form-data ContentType.
+type ApiPromptsVersionsCreateMultipartRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsPartialUpdateJSONRequestBody defines body for ApiPromptsVersionsPartialUpdate for application/json ContentType.
+type ApiPromptsVersionsPartialUpdateJSONRequestBody = PatchedThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsPartialUpdateFormdataRequestBody defines body for ApiPromptsVersionsPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsPartialUpdateFormdataRequestBody = PatchedThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsPartialUpdateMultipartRequestBody defines body for ApiPromptsVersionsPartialUpdate for multipart/form-data ContentType.
+type ApiPromptsVersionsPartialUpdateMultipartRequestBody = PatchedThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsUpdateJSONRequestBody defines body for ApiPromptsVersionsUpdate for application/json ContentType.
+type ApiPromptsVersionsUpdateJSONRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsUpdateFormdataRequestBody defines body for ApiPromptsVersionsUpdate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsUpdateFormdataRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsUpdateMultipartRequestBody defines body for ApiPromptsVersionsUpdate for multipart/form-data ContentType.
+type ApiPromptsVersionsUpdateMultipartRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsDuplicateCreateJSONRequestBody defines body for ApiPromptsVersionsDuplicateCreate for application/json ContentType.
+type ApiPromptsVersionsDuplicateCreateJSONRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsDuplicateCreateFormdataRequestBody defines body for ApiPromptsVersionsDuplicateCreate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsDuplicateCreateFormdataRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsDuplicateCreateMultipartRequestBody defines body for ApiPromptsVersionsDuplicateCreate for multipart/form-data ContentType.
+type ApiPromptsVersionsDuplicateCreateMultipartRequestBody = ThirdPartyModelVersionRequest
+
+// ApiPromptsVersionsFewShotExamplesCreateJSONRequestBody defines body for ApiPromptsVersionsFewShotExamplesCreate for application/json ContentType.
+type ApiPromptsVersionsFewShotExamplesCreateJSONRequestBody = FewShotExampleRequest
+
+// ApiPromptsVersionsFewShotExamplesCreateFormdataRequestBody defines body for ApiPromptsVersionsFewShotExamplesCreate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsFewShotExamplesCreateFormdataRequestBody = FewShotExampleRequest
+
+// ApiPromptsVersionsFewShotExamplesCreateMultipartRequestBody defines body for ApiPromptsVersionsFewShotExamplesCreate for multipart/form-data ContentType.
+type ApiPromptsVersionsFewShotExamplesCreateMultipartRequestBody = FewShotExampleRequest
+
+// ApiPromptsVersionsFewShotExamplesReorderCreateJSONRequestBody defines body for ApiPromptsVersionsFewShotExamplesReorderCreate for application/json ContentType.
+type ApiPromptsVersionsFewShotExamplesReorderCreateJSONRequestBody = FewShotExampleRequest
+
+// ApiPromptsVersionsFewShotExamplesReorderCreateFormdataRequestBody defines body for ApiPromptsVersionsFewShotExamplesReorderCreate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsFewShotExamplesReorderCreateFormdataRequestBody = FewShotExampleRequest
+
+// ApiPromptsVersionsFewShotExamplesReorderCreateMultipartRequestBody defines body for ApiPromptsVersionsFewShotExamplesReorderCreate for multipart/form-data ContentType.
+type ApiPromptsVersionsFewShotExamplesReorderCreateMultipartRequestBody = FewShotExampleRequest
+
+// ApiPromptsVersionsFewShotExamplesPartialUpdateJSONRequestBody defines body for ApiPromptsVersionsFewShotExamplesPartialUpdate for application/json ContentType.
+type ApiPromptsVersionsFewShotExamplesPartialUpdateJSONRequestBody = PatchedFewShotExampleRequest
+
+// ApiPromptsVersionsFewShotExamplesPartialUpdateFormdataRequestBody defines body for ApiPromptsVersionsFewShotExamplesPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsVersionsFewShotExamplesPartialUpdateFormdataRequestBody = PatchedFewShotExampleRequest
+
+// ApiPromptsVersionsFewShotExamplesPartialUpdateMultipartRequestBody defines body for ApiPromptsVersionsFewShotExamplesPartialUpdate for multipart/form-data ContentType.
+type ApiPromptsVersionsFewShotExamplesPartialUpdateMultipartRequestBody = PatchedFewShotExampleRequest
+
 // ApiPromptsVersionsInferenceRunsCreateJSONRequestBody defines body for ApiPromptsVersionsInferenceRunsCreate for application/json ContentType.
 type ApiPromptsVersionsInferenceRunsCreateJSONRequestBody = ModelRunRequestRequest
 
@@ -19950,67 +20016,6 @@ func (c *Client) ApiLabelsPartialUpdateWithBody(ctx context.Context, id int, con
 // Corresponds with PATCH /api/labels/{id}/ (the `ApiLabelsPartialUpdate` operationId).
 func (c *Client) ApiLabelsPartialUpdate(ctx context.Context, id int, body ApiLabelsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiLabelsPartialUpdateRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsPartialUpdateWithFormdataBody Update labels
-//
-// Update labels used for your project without updating the labeling configuration.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Corresponds with PATCH /api/labels/{id}/ (the `ApiLabelsPartialUpdate` operationId).
-func (c *Client) ApiLabelsPartialUpdateWithFormdataBody(ctx context.Context, id int, body ApiLabelsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesList ✨ List learning resources
-//
-// <Card href="https://humansignal.com/goenterprise">
-//
-//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
-//	    <p style="margin-top: 10px; font-size: 14px;">
-//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
-//	    </p>
-//	</Card>
-//
-// List org-level courses without page content.
-//
-// Corresponds with GET /api/learning-resources/ (the `ApiLearningResourcesList` operationId).
-func (c *Client) ApiLearningResourcesList(ctx context.Context, params *ApiLearningResourcesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesListRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLearningResourcesCreateWithBody ✨ Create a learning resource
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/learning-resources/ (the `ApiLearningResourcesCreate` operationId).
-func (c *Client) ApiLearningResourcesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLearningResourcesCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}

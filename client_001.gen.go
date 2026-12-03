@@ -754,6 +754,27 @@ func (e LearningResourceUploadResponseStatusEnum) Valid() bool {
 	}
 }
 
+// Defines values for LowAgreementSourceEnum.
+const (
+	LowAgreementSourceEnumAnyDimension       LowAgreementSourceEnum = "any_dimension"
+	LowAgreementSourceEnumOverall            LowAgreementSourceEnum = "overall"
+	LowAgreementSourceEnumSpecificDimensions LowAgreementSourceEnum = "specific_dimensions"
+)
+
+// Valid indicates whether the value is a known member of the LowAgreementSourceEnum enum.
+func (e LowAgreementSourceEnum) Valid() bool {
+	switch e {
+	case LowAgreementSourceEnumAnyDimension:
+		return true
+	case LowAgreementSourceEnumOverall:
+		return true
+	case LowAgreementSourceEnumSpecificDimensions:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for LseInterfaceDuplicateRequestModeEnum.
 const (
 	LseInterfaceDuplicateRequestModeEnumAll  LseInterfaceDuplicateRequestModeEnum = "all"
@@ -2529,10 +2550,10 @@ type AWSCustomFunctionUpdateRequest struct {
 	// Code The Python code for the custom metric function.
 	Code string `json:"code"`
 
-	// Region The AWS region for the Lambda function. Uses default if not provided.
+	// Region Ignored. The Lambda region is the server-configured custom-metric region.
 	Region *string `json:"region,omitempty"`
 
-	// Role The AWS IAM role ARN for the Lambda function. Uses default if not provided.
+	// Role Ignored. The Lambda execution role is the server-configured custom-metric role.
 	Role *string `json:"role,omitempty"`
 }
 
@@ -2886,6 +2907,16 @@ type AllRolesProjectList struct {
 
 	// LabelConfig Labeling Configuration
 	LabelConfig *string `json:"label_config,omitempty"`
+
+	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
+	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
+
+	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
+	//
+	// * `overall` - Overall agreement
+	// * `any_dimension` - Any dimension
+	// * `specific_dimensions` - Specific dimensions
+	LowAgreementSource *LowAgreementSourceEnum `json:"low_agreement_source,omitempty"`
 
 	// MaxAdditionalAnnotatorsAssignable Maximum additional annotators
 	MaxAdditionalAnnotatorsAssignable *int `json:"max_additional_annotators_assignable,omitempty"`
@@ -5698,10 +5729,10 @@ type GCPCustomFunctionUpdateRequest struct {
 	// Code The Python code for the custom metric function.
 	Code string `json:"code"`
 
-	// Project The GCP project ID. Uses default if not provided.
+	// Project Ignored. The Cloud Function project is the server-configured custom-metric project.
 	Project *string `json:"project,omitempty"`
 
-	// Region The GCP region for the Cloud Function. Uses default if not provided.
+	// Region Ignored. The Cloud Function region is the server-configured custom-metric region.
 	Region *string `json:"region,omitempty"`
 }
 
@@ -7875,6 +7906,11 @@ type LocalFilesImportStorageWriteRequest struct {
 	UseBlobUrls *bool `json:"use_blob_urls,omitempty"`
 }
 
+// LowAgreementSourceEnum * `overall` - Overall agreement
+// * `any_dimension` - Any dimension
+// * `specific_dimensions` - Specific dimensions
+type LowAgreementSourceEnum string
+
 // LseAnnotationFilterOptions defines model for LseAnnotationFilterOptions.
 type LseAnnotationFilterOptions struct {
 	// GroundTruth Include ground truth annotations
@@ -8536,6 +8572,16 @@ type LseProject struct {
 
 	// LabelConfig Labeling Configuration
 	LabelConfig *string `json:"label_config,omitempty"`
+
+	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
+	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
+
+	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
+	//
+	// * `overall` - Overall agreement
+	// * `any_dimension` - Any dimension
+	// * `specific_dimensions` - Specific dimensions
+	LowAgreementSource *LowAgreementSourceEnum `json:"low_agreement_source,omitempty"`
 
 	// MaxAdditionalAnnotatorsAssignable Maximum additional annotators
 	MaxAdditionalAnnotatorsAssignable *int `json:"max_additional_annotators_assignable,omitempty"`
@@ -9199,6 +9245,16 @@ type LseProjectResponse struct {
 
 	// LabelConfig Labeling Configuration
 	LabelConfig *string `json:"label_config,omitempty"`
+
+	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
+	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
+
+	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
+	//
+	// * `overall` - Overall agreement
+	// * `any_dimension` - Any dimension
+	// * `specific_dimensions` - Specific dimensions
+	LowAgreementSource *LowAgreementSourceEnum `json:"low_agreement_source,omitempty"`
 
 	// MaxAdditionalAnnotatorsAssignable Maximum additional annotators
 	MaxAdditionalAnnotatorsAssignable *int `json:"max_additional_annotators_assignable,omitempty"`
@@ -12419,6 +12475,16 @@ type PatchedLseProjectUpdateRequest struct {
 
 	// LabelConfig Labeling Configuration
 	LabelConfig *string `json:"label_config,omitempty"`
+
+	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
+	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
+
+	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
+	//
+	// * `overall` - Overall agreement
+	// * `any_dimension` - Any dimension
+	// * `specific_dimensions` - Specific dimensions
+	LowAgreementSource *LowAgreementSourceEnum `json:"low_agreement_source,omitempty"`
 
 	// MaxAdditionalAnnotatorsAssignable Maximum additional annotators
 	MaxAdditionalAnnotatorsAssignable *int `json:"max_additional_annotators_assignable,omitempty"`
@@ -19944,69 +20010,3 @@ type ApiPromptsDuplicateCreateJSONRequestBody = ModelInterfaceRequest
 
 // ApiPromptsDuplicateCreateFormdataRequestBody defines body for ApiPromptsDuplicateCreate for application/x-www-form-urlencoded ContentType.
 type ApiPromptsDuplicateCreateFormdataRequestBody = ModelInterfaceRequest
-
-// ApiPromptsDuplicateCreateMultipartRequestBody defines body for ApiPromptsDuplicateCreate for multipart/form-data ContentType.
-type ApiPromptsDuplicateCreateMultipartRequestBody = ModelInterfaceRequest
-
-// ApiPromptsVersionsCreateJSONRequestBody defines body for ApiPromptsVersionsCreate for application/json ContentType.
-type ApiPromptsVersionsCreateJSONRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsCreateFormdataRequestBody defines body for ApiPromptsVersionsCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsCreateFormdataRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsCreateMultipartRequestBody defines body for ApiPromptsVersionsCreate for multipart/form-data ContentType.
-type ApiPromptsVersionsCreateMultipartRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsPartialUpdateJSONRequestBody defines body for ApiPromptsVersionsPartialUpdate for application/json ContentType.
-type ApiPromptsVersionsPartialUpdateJSONRequestBody = PatchedThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsPartialUpdateFormdataRequestBody defines body for ApiPromptsVersionsPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsPartialUpdateFormdataRequestBody = PatchedThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsPartialUpdateMultipartRequestBody defines body for ApiPromptsVersionsPartialUpdate for multipart/form-data ContentType.
-type ApiPromptsVersionsPartialUpdateMultipartRequestBody = PatchedThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsUpdateJSONRequestBody defines body for ApiPromptsVersionsUpdate for application/json ContentType.
-type ApiPromptsVersionsUpdateJSONRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsUpdateFormdataRequestBody defines body for ApiPromptsVersionsUpdate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsUpdateFormdataRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsUpdateMultipartRequestBody defines body for ApiPromptsVersionsUpdate for multipart/form-data ContentType.
-type ApiPromptsVersionsUpdateMultipartRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsDuplicateCreateJSONRequestBody defines body for ApiPromptsVersionsDuplicateCreate for application/json ContentType.
-type ApiPromptsVersionsDuplicateCreateJSONRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsDuplicateCreateFormdataRequestBody defines body for ApiPromptsVersionsDuplicateCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsDuplicateCreateFormdataRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsDuplicateCreateMultipartRequestBody defines body for ApiPromptsVersionsDuplicateCreate for multipart/form-data ContentType.
-type ApiPromptsVersionsDuplicateCreateMultipartRequestBody = ThirdPartyModelVersionRequest
-
-// ApiPromptsVersionsFewShotExamplesCreateJSONRequestBody defines body for ApiPromptsVersionsFewShotExamplesCreate for application/json ContentType.
-type ApiPromptsVersionsFewShotExamplesCreateJSONRequestBody = FewShotExampleRequest
-
-// ApiPromptsVersionsFewShotExamplesCreateFormdataRequestBody defines body for ApiPromptsVersionsFewShotExamplesCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsFewShotExamplesCreateFormdataRequestBody = FewShotExampleRequest
-
-// ApiPromptsVersionsFewShotExamplesCreateMultipartRequestBody defines body for ApiPromptsVersionsFewShotExamplesCreate for multipart/form-data ContentType.
-type ApiPromptsVersionsFewShotExamplesCreateMultipartRequestBody = FewShotExampleRequest
-
-// ApiPromptsVersionsFewShotExamplesReorderCreateJSONRequestBody defines body for ApiPromptsVersionsFewShotExamplesReorderCreate for application/json ContentType.
-type ApiPromptsVersionsFewShotExamplesReorderCreateJSONRequestBody = FewShotExampleRequest
-
-// ApiPromptsVersionsFewShotExamplesReorderCreateFormdataRequestBody defines body for ApiPromptsVersionsFewShotExamplesReorderCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsFewShotExamplesReorderCreateFormdataRequestBody = FewShotExampleRequest
-
-// ApiPromptsVersionsFewShotExamplesReorderCreateMultipartRequestBody defines body for ApiPromptsVersionsFewShotExamplesReorderCreate for multipart/form-data ContentType.
-type ApiPromptsVersionsFewShotExamplesReorderCreateMultipartRequestBody = FewShotExampleRequest
-
-// ApiPromptsVersionsFewShotExamplesPartialUpdateJSONRequestBody defines body for ApiPromptsVersionsFewShotExamplesPartialUpdate for application/json ContentType.
-type ApiPromptsVersionsFewShotExamplesPartialUpdateJSONRequestBody = PatchedFewShotExampleRequest
-
-// ApiPromptsVersionsFewShotExamplesPartialUpdateFormdataRequestBody defines body for ApiPromptsVersionsFewShotExamplesPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsVersionsFewShotExamplesPartialUpdateFormdataRequestBody = PatchedFewShotExampleRequest
-
-// ApiPromptsVersionsFewShotExamplesPartialUpdateMultipartRequestBody defines body for ApiPromptsVersionsFewShotExamplesPartialUpdate for multipart/form-data ContentType.
-type ApiPromptsVersionsFewShotExamplesPartialUpdateMultipartRequestBody = PatchedFewShotExampleRequest

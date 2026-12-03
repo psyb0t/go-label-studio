@@ -17,6 +17,67 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiLabelsPartialUpdateWithFormdataBody Update labels
+//
+// Update labels used for your project without updating the labeling configuration.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Corresponds with PATCH /api/labels/{id}/ (the `ApiLabelsPartialUpdate` operationId).
+func (c *Client) ApiLabelsPartialUpdateWithFormdataBody(ctx context.Context, id int, body ApiLabelsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLearningResourcesList ✨ List learning resources
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// List org-level courses without page content.
+//
+// Corresponds with GET /api/learning-resources/ (the `ApiLearningResourcesList` operationId).
+func (c *Client) ApiLearningResourcesList(ctx context.Context, params *ApiLearningResourcesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLearningResourcesListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLearningResourcesCreateWithBody ✨ Create a learning resource
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/learning-resources/ (the `ApiLearningResourcesCreate` operationId).
+func (c *Client) ApiLearningResourcesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLearningResourcesCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApiLearningResourcesCreate ✨ Create a learning resource
 //
 // Takes a body of the `application/json` content type.
@@ -19972,49 +20033,4 @@ func NewApiAnnotationReviewsDestroyRequest(server string, id int) (*http.Request
 	}
 
 	return req, nil
-}
-
-// NewApiAnnotationReviewsRetrieveRequest constructs an http.Request for the ApiAnnotationReviewsRetrieve method
-func NewApiAnnotationReviewsRetrieveRequest(server string, id int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/annotation-reviews/%s/", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewApiAnnotationReviewsPartialUpdateRequest calls the generic ApiAnnotationReviewsPartialUpdate builder with application/json body
-func NewApiAnnotationReviewsPartialUpdateRequest(server string, id int, body ApiAnnotationReviewsPartialUpdateJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewApiAnnotationReviewsPartialUpdateRequestWithBody(server, id, "application/json", bodyReader)
 }

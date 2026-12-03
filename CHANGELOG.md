@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.2, 2026-12-03
+
+- Added the enum `LowAgreementSourceEnum` with the values `LowAgreementSourceEnumOverall`, `LowAgreementSourceEnumAnyDimension` and `LowAgreementSourceEnumSpecificDimensions`, and a `Valid` method.
+- Added the field `LowAgreementSource`, a `*LowAgreementSourceEnum`, to `AllRolesProjectList`, `LseProject`, `LseProjectResponse` and `PatchedLseProjectUpdateRequest`. It sets which agreement Low Agreement Resolution compares with the agreement threshold.
+- Added the field `LowAgreementDimensions`, a `*[]string`, to the same four types. It names the dimensions counted when the source is `specific_dimensions`.
+- Updated the doc comments for `Region` and `Role` on `AWSCustomFunctionUpdateRequest` and for `Project` and `Region` on `GCPCustomFunctionUpdateRequest`. These fields are ignored, and the server-configured custom-metric values apply.
+- Several generated types and methods moved between generated files. Their names and signatures are unchanged.
+
 ## v0.12.1, 2026-12-02
 
 - Added the endpoint `GET /api/interfaces/deprecation-diagnostics/`. `Client` has `ApiInterfacesDeprecationDiagnosticsRetrieve`, and `ClientWithResponses` has `ApiInterfacesDeprecationDiagnosticsRetrieveWithResponse`. The package also adds `ApiInterfacesDeprecationDiagnosticsRetrieveResponse`, `NewApiInterfacesDeprecationDiagnosticsRetrieveRequest` and `ParseApiInterfacesDeprecationDiagnosticsRetrieveResponse`.
