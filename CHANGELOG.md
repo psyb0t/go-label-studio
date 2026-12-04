@@ -2,6 +2,13 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.3, 2026-12-04
+
+- Added the field `LowAgreementPartialAnnotations`, a `*bool`, to `AllRolesProjectList`, `LseProject`, `LseProjectResponse` and `PatchedLseProjectUpdateRequest`. On Interfaces projects with a dimension source, it makes an extra annotator from Low Agreement Resolution answer only the dimensions still below the agreement threshold.
+- Added the field `CustomInterfaceUsesPartialScope`, a `*bool`, to `AllRolesProjectList`, `LseProject` and `LseProjectResponse`. It reports whether the saved interface code reads the `partialScope` prop.
+- Added the field `AskedDimensions`, a `*[]string`, to `Annotation`. It names the dimensions asked in a partial annotation and is null for a full annotation.
+- Several generated types and methods moved between generated files. Their names and signatures are unchanged.
+
 ## v0.12.2, 2026-12-03
 
 - Added the enum `LowAgreementSourceEnum` with the values `LowAgreementSourceEnumOverall`, `LowAgreementSourceEnumAnyDimension` and `LowAgreementSourceEnumSpecificDimensions`, and a `Valid` method.

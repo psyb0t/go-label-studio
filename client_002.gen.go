@@ -15,6 +15,30 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiPromptsPartialUpdateJSONRequestBody defines body for ApiPromptsPartialUpdate for application/json ContentType.
+type ApiPromptsPartialUpdateJSONRequestBody = PatchedModelInterfaceRequest
+
+// ApiPromptsPartialUpdateFormdataRequestBody defines body for ApiPromptsPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsPartialUpdateFormdataRequestBody = PatchedModelInterfaceRequest
+
+// ApiPromptsPartialUpdateMultipartRequestBody defines body for ApiPromptsPartialUpdate for multipart/form-data ContentType.
+type ApiPromptsPartialUpdateMultipartRequestBody = PatchedModelInterfaceRequest
+
+// ApiPromptsUpdateJSONRequestBody defines body for ApiPromptsUpdate for application/json ContentType.
+type ApiPromptsUpdateJSONRequestBody = ModelInterfaceRequest
+
+// ApiPromptsUpdateFormdataRequestBody defines body for ApiPromptsUpdate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsUpdateFormdataRequestBody = ModelInterfaceRequest
+
+// ApiPromptsUpdateMultipartRequestBody defines body for ApiPromptsUpdate for multipart/form-data ContentType.
+type ApiPromptsUpdateMultipartRequestBody = ModelInterfaceRequest
+
+// ApiPromptsDuplicateCreateJSONRequestBody defines body for ApiPromptsDuplicateCreate for application/json ContentType.
+type ApiPromptsDuplicateCreateJSONRequestBody = ModelInterfaceRequest
+
+// ApiPromptsDuplicateCreateFormdataRequestBody defines body for ApiPromptsDuplicateCreate for application/x-www-form-urlencoded ContentType.
+type ApiPromptsDuplicateCreateFormdataRequestBody = ModelInterfaceRequest
+
 // ApiPromptsDuplicateCreateMultipartRequestBody defines body for ApiPromptsDuplicateCreate for multipart/form-data ContentType.
 type ApiPromptsDuplicateCreateMultipartRequestBody = ModelInterfaceRequest
 
@@ -19997,25 +20021,6 @@ func (c *Client) ApiLabelsRetrieve(ctx context.Context, id int, reqEditors ...Re
 // Corresponds with PATCH /api/labels/{id}/ (the `ApiLabelsPartialUpdate` operationId).
 func (c *Client) ApiLabelsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiLabelsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsPartialUpdate Update labels
-//
-// Update labels used for your project without updating the labeling configuration.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /api/labels/{id}/ (the `ApiLabelsPartialUpdate` operationId).
-func (c *Client) ApiLabelsPartialUpdate(ctx context.Context, id int, body ApiLabelsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}

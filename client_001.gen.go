@@ -2821,6 +2821,9 @@ type AllRolesProjectList struct {
 	// CustomInterfaceRuntimeContractEra Runtime contract era for the project custom interface (defaults to 1 when unstamped).
 	CustomInterfaceRuntimeContractEra *int `json:"custom_interface_runtime_contract_era,omitempty"`
 
+	// CustomInterfaceUsesPartialScope Whether the saved interface code reads the partialScope prop, so it can ask only the questions in a partial annotation's scope.
+	CustomInterfaceUsesPartialScope *bool `json:"custom_interface_uses_partial_scope,omitempty"`
+
 	// CustomScript Plugins
 	CustomScript *string `json:"custom_script,omitempty"`
 
@@ -2910,6 +2913,9 @@ type AllRolesProjectList struct {
 
 	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
 	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
+
+	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.
+	LowAgreementPartialAnnotations *bool `json:"low_agreement_partial_annotations,omitempty"`
 
 	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
 	//
@@ -3078,6 +3084,9 @@ type AnalyticsViewRequest struct {
 // Note: The 'state' field will be populated from the queryset annotation
 // if present, preventing N+1 queries. Use .with_state() on your queryset.
 type Annotation struct {
+	// AskedDimensions Names of the dimensions the annotator was asked, for a partial annotation. Null for a full annotation
+	AskedDimensions *[]string `json:"asked_dimensions,omitempty"`
+
 	// BulkCreated Annotation was created in bulk mode
 	BulkCreated *bool `json:"bulk_created,omitempty"`
 	CompletedBy *int  `json:"completed_by,omitempty"`
@@ -8488,6 +8497,9 @@ type LseProject struct {
 	// CustomInterfaceRuntimeContractEra Runtime contract era for the project custom interface (defaults to 1 when unstamped).
 	CustomInterfaceRuntimeContractEra *int `json:"custom_interface_runtime_contract_era,omitempty"`
 
+	// CustomInterfaceUsesPartialScope Whether the saved interface code reads the partialScope prop, so it can ask only the questions in a partial annotation's scope.
+	CustomInterfaceUsesPartialScope *bool `json:"custom_interface_uses_partial_scope,omitempty"`
+
 	// CustomScript Plugins
 	CustomScript *string `json:"custom_script,omitempty"`
 
@@ -8575,6 +8587,9 @@ type LseProject struct {
 
 	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
 	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
+
+	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.
+	LowAgreementPartialAnnotations *bool `json:"low_agreement_partial_annotations,omitempty"`
 
 	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
 	//
@@ -9161,6 +9176,9 @@ type LseProjectResponse struct {
 	// CustomInterfaceRuntimeContractEra Runtime contract era for the project custom interface (defaults to 1 when unstamped).
 	CustomInterfaceRuntimeContractEra *int `json:"custom_interface_runtime_contract_era,omitempty"`
 
+	// CustomInterfaceUsesPartialScope Whether the saved interface code reads the partialScope prop, so it can ask only the questions in a partial annotation's scope.
+	CustomInterfaceUsesPartialScope *bool `json:"custom_interface_uses_partial_scope,omitempty"`
+
 	// CustomScript Plugins
 	CustomScript *string `json:"custom_script,omitempty"`
 
@@ -9248,6 +9266,9 @@ type LseProjectResponse struct {
 
 	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
 	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
+
+	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.
+	LowAgreementPartialAnnotations *bool `json:"low_agreement_partial_annotations,omitempty"`
 
 	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
 	//
@@ -12478,6 +12499,9 @@ type PatchedLseProjectUpdateRequest struct {
 
 	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
 	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
+
+	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.
+	LowAgreementPartialAnnotations *bool `json:"low_agreement_partial_annotations,omitempty"`
 
 	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
 	//
@@ -19986,27 +20010,3 @@ type ApiPromptsCreateFormdataRequestBody = ModelInterfaceRequest
 
 // ApiPromptsCreateMultipartRequestBody defines body for ApiPromptsCreate for multipart/form-data ContentType.
 type ApiPromptsCreateMultipartRequestBody = ModelInterfaceRequest
-
-// ApiPromptsPartialUpdateJSONRequestBody defines body for ApiPromptsPartialUpdate for application/json ContentType.
-type ApiPromptsPartialUpdateJSONRequestBody = PatchedModelInterfaceRequest
-
-// ApiPromptsPartialUpdateFormdataRequestBody defines body for ApiPromptsPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsPartialUpdateFormdataRequestBody = PatchedModelInterfaceRequest
-
-// ApiPromptsPartialUpdateMultipartRequestBody defines body for ApiPromptsPartialUpdate for multipart/form-data ContentType.
-type ApiPromptsPartialUpdateMultipartRequestBody = PatchedModelInterfaceRequest
-
-// ApiPromptsUpdateJSONRequestBody defines body for ApiPromptsUpdate for application/json ContentType.
-type ApiPromptsUpdateJSONRequestBody = ModelInterfaceRequest
-
-// ApiPromptsUpdateFormdataRequestBody defines body for ApiPromptsUpdate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsUpdateFormdataRequestBody = ModelInterfaceRequest
-
-// ApiPromptsUpdateMultipartRequestBody defines body for ApiPromptsUpdate for multipart/form-data ContentType.
-type ApiPromptsUpdateMultipartRequestBody = ModelInterfaceRequest
-
-// ApiPromptsDuplicateCreateJSONRequestBody defines body for ApiPromptsDuplicateCreate for application/json ContentType.
-type ApiPromptsDuplicateCreateJSONRequestBody = ModelInterfaceRequest
-
-// ApiPromptsDuplicateCreateFormdataRequestBody defines body for ApiPromptsDuplicateCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsDuplicateCreateFormdataRequestBody = ModelInterfaceRequest
