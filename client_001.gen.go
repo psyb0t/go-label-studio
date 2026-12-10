@@ -2914,7 +2914,7 @@ type AllRolesProjectList struct {
 	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
 	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
 
-	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.
+	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question. Only applies when the interface code uses the partialScope prop.
 	LowAgreementPartialAnnotations *bool `json:"low_agreement_partial_annotations,omitempty"`
 
 	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
@@ -8588,7 +8588,7 @@ type LseProject struct {
 	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
 	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
 
-	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.
+	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question. Only applies when the interface code uses the partialScope prop.
 	LowAgreementPartialAnnotations *bool `json:"low_agreement_partial_annotations,omitempty"`
 
 	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
@@ -9267,7 +9267,7 @@ type LseProjectResponse struct {
 	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
 	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
 
-	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.
+	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question. Only applies when the interface code uses the partialScope prop.
 	LowAgreementPartialAnnotations *bool `json:"low_agreement_partial_annotations,omitempty"`
 
 	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.
@@ -12500,7 +12500,7 @@ type PatchedLseProjectUpdateRequest struct {
 	// LowAgreementDimensions Names of the dimensions Low Agreement Resolution counts when low_agreement_source is specific_dimensions.
 	LowAgreementDimensions *[]string `json:"low_agreement_dimensions,omitempty"`
 
-	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question.
+	// LowAgreementPartialAnnotations On Interfaces projects with a dimension source, an additional annotator from Low Agreement Resolution is asked only the dimensions still below agreement_threshold. Off: they answer every question. Only applies when the interface code uses the partialScope prop.
 	LowAgreementPartialAnnotations *bool `json:"low_agreement_partial_annotations,omitempty"`
 
 	// LowAgreementSource Which agreement Low Agreement Resolution compares with agreement_threshold: overall agreement, the lowest of any dimension, or the lowest of the dimensions in low_agreement_dimensions.

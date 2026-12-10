@@ -2,6 +2,10 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.12.4, 2026-12-10
+
+- Updated the doc comment for `LowAgreementPartialAnnotations` on `AllRolesProjectList`, `LseProject`, `LseProjectResponse` and `PatchedLseProjectUpdateRequest`. It now says the option only applies when the interface code uses the `partialScope` prop.
+
 ## v0.12.3, 2026-12-04
 
 - Added the field `LowAgreementPartialAnnotations`, a `*bool`, to `AllRolesProjectList`, `LseProject`, `LseProjectResponse` and `PatchedLseProjectUpdateRequest`. On Interfaces projects with a dimension source, it makes an extra annotator from Low Agreement Resolution answer only the dimensions still below the agreement threshold.
