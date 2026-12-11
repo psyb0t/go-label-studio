@@ -17,6 +17,25 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiLabelsPartialUpdateWithBody Update labels
+//
+// Update labels used for your project without updating the labeling configuration.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/labels/{id}/ (the `ApiLabelsPartialUpdate` operationId).
+func (c *Client) ApiLabelsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApiLabelsPartialUpdate Update labels
 //
 // Update labels used for your project without updating the labeling configuration.
@@ -17315,6 +17334,8 @@ func (c *Client) ApiStoragesTypesRetrieve(ctx context.Context, reqEditors ...Req
 // - **Admin/Owner**: Full task details with all annotations, reviews, and metadata
 // - **Reviewer**: Task details optimized for review workflow
 // - **Annotator**: Task details filtered to show only user's own annotations and assignments
+//
+// To poll large projects, use `fields=status` (or `fields=results`) with a large `page_size` and `project` (not `view`: the filters stored on a view replace `query`). Always request `page=1` with a `query` filter on `filter:tasks:id` `greater` than the last id returned, and stop when a page comes back empty (the server may cap `page_size`, so a short page is not the end). Add `filter:tasks:updated_at` filters (`greater_or_equal` / `less`) to fetch only tasks changed in a time window; start each window slightly before the previous one ended and deduplicate by id, since timestamps are set before the write commits. Deleted tasks never appear in such a window. A page-number scan ends with a 404 for the page after the last. Servers without the presets treat `fields=status` / `fields=results` as `task_only`, which has no `annotations` key.
 //
 // Corresponds with GET /api/tasks/ (the `ApiTasksList` operationId).
 func (c *Client) ApiTasksList(ctx context.Context, params *ApiTasksListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {

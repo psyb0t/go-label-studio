@@ -2,6 +2,15 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.13.0, 2026-12-11
+
+- Added the values `ApiTasksListParamsFieldsStatus` (`status`) and `ApiTasksListParamsFieldsResults` (`results`) to `ApiTasksListParamsFields`, and to its `Valid` method. They are lighter task list presets for polling large projects.
+- Changed `TotalAnnotations` and `TotalPredictions` on `PaginatedRoleBasedTaskList` from `int` to `*int`. With `fields=status` or `fields=results`, the server returns them on the first page only. Callers must dereference them after a nil check.
+- Updated the doc comments for `Title` on `AssociatedProject`, `Blueprint`, `BlueprintList`, `BlueprintRequest`, `PatchedBlueprintUpdateRequest` and `Project`. The limit is now 3 to 100 characters.
+- Updated the doc comments for `ApiTasksListParams.Fields` and for `ApiTasksList` on `Client` and `ClientWithResponses`. They describe the new presets and how to poll large projects.
+- Raised the Go version in `go.mod` to 1.26.12 and updated `Dockerfile.dev` to the Go 1.26.12 image. This picks up the fixes for three `net/http` vulnerabilities in the Go standard library, GO-2026-7049, GO-2026-7051 and GO-2026-7052.
+- Several generated types and methods moved between generated files. Their names and signatures are unchanged.
+
 ## v0.12.4, 2026-12-10
 
 - Updated the doc comment for `LowAgreementPartialAnnotations` on `AllRolesProjectList`, `LseProject`, `LseProjectResponse` and `PatchedLseProjectUpdateRequest`. It now says the option only applies when the interface code uses the `partialScope` prop.

@@ -2530,6 +2530,8 @@ func (e ApiPromptsVersionsInferenceRunsListParamsProjectSubset) Valid() bool {
 // Defines values for ApiTasksListParamsFields.
 const (
 	ApiTasksListParamsFieldsAll      ApiTasksListParamsFields = "all"
+	ApiTasksListParamsFieldsResults  ApiTasksListParamsFields = "results"
+	ApiTasksListParamsFieldsStatus   ApiTasksListParamsFields = "status"
 	ApiTasksListParamsFieldsTaskOnly ApiTasksListParamsFields = "task_only"
 )
 
@@ -2537,6 +2539,10 @@ const (
 func (e ApiTasksListParamsFields) Valid() bool {
 	switch e {
 	case ApiTasksListParamsFieldsAll:
+		return true
+	case ApiTasksListParamsFieldsResults:
+		return true
+	case ApiTasksListParamsFieldsStatus:
 		return true
 	case ApiTasksListParamsFieldsTaskOnly:
 		return true
@@ -3515,7 +3521,7 @@ type AssignmentTypeEnum string
 type AssociatedProject struct {
 	Id *int `json:"id,omitempty"`
 
-	// Title Project name. Must be between 3 and 50 characters long.
+	// Title Project name. Must be between 3 and 100 characters long.
 	Title *string `json:"title,omitempty"`
 }
 
@@ -4236,7 +4242,7 @@ type Blueprint struct {
 	ShortUrl  *string `json:"short_url,omitempty"`
 	TaskCount *int    `json:"task_count,omitempty"`
 
-	// Title Blueprint name. Must be between 3 and 50 characters long.
+	// Title Blueprint name. Must be between 3 and 100 characters long.
 	Title     *string    `json:"title,omitempty"`
 	UpdatedAt *time.Time `json:"updated_at,omitempty"`
 }
@@ -4254,7 +4260,7 @@ type BlueprintList struct {
 	ShortUrl  *string `json:"short_url,omitempty"`
 	TaskCount *int    `json:"task_count,omitempty"`
 
-	// Title Blueprint name. Must be between 3 and 50 characters long.
+	// Title Blueprint name. Must be between 3 and 100 characters long.
 	Title *string `json:"title,omitempty"`
 }
 
@@ -4270,7 +4276,7 @@ type BlueprintRequest struct {
 	Project     int     `json:"project"`
 	TaskIds     *[]int  `json:"task_ids,omitempty"`
 
-	// Title Blueprint name. Must be between 3 and 50 characters long.
+	// Title Blueprint name. Must be between 3 and 100 characters long.
 	Title *string `json:"title,omitempty"`
 }
 
@@ -11245,15 +11251,15 @@ type PaginatedRoleBasedTaskList struct {
 	// Example: 123
 	Total int `json:"total"`
 
-	// TotalAnnotations Total number of annotations
+	// TotalAnnotations Total number of annotations. With `fields=status` or `fields=results`, returned on the first page only
 	//
 	// Example: 456
-	TotalAnnotations int `json:"total_annotations"`
+	TotalAnnotations *int `json:"total_annotations,omitempty"`
 
-	// TotalPredictions Total number of predictions
+	// TotalPredictions Total number of predictions. With `fields=status` or `fields=results`, returned on the first page only
 	//
 	// Example: 78
-	TotalPredictions int `json:"total_predictions"`
+	TotalPredictions *int `json:"total_predictions,omitempty"`
 }
 
 // PaginatedSeatReportList defines model for PaginatedSeatReportList.
@@ -11614,7 +11620,7 @@ type PatchedBlueprintUpdateRequest struct {
 	Description *string `json:"description,omitempty"`
 	TaskIds     *[]int  `json:"task_ids,omitempty"`
 
-	// Title Blueprint name. Must be between 3 and 50 characters long.
+	// Title Blueprint name. Must be between 3 and 100 characters long.
 	Title *string `json:"title,omitempty"`
 }
 
@@ -13692,7 +13698,7 @@ type Project struct {
 	// TaskNumber Total task number in project
 	TaskNumber *int `json:"task_number,omitempty"`
 
-	// Title Project name. Must be between 3 and 50 characters long.
+	// Title Project name. Must be between 3 and 100 characters long.
 	Title *string `json:"title,omitempty"`
 
 	// TotalAnnotationsNumber Total annotations number in project including skipped_annotations_number and ground_truth_number.
@@ -18698,7 +18704,7 @@ type ApiStoragesS3sListParams struct {
 
 // ApiTasksListParams defines parameters for ApiTasksList.
 type ApiTasksListParams struct {
-	// Fields Set to "all" if you want to include annotations and predictions in the response. Defaults to task_only
+	// Fields Which task fields to return. Defaults to `task_only` (task fields, no annotations). `all` adds annotations, predictions, drafts and every Data Manager column. `status` returns only `id`, `created_at`, `updated_at` and per annotation `id`, `completed_by` (user id), `was_cancelled`, with `data` always `{}`. `results` adds task `data` and per annotation `created_at` and `result`. `status` and `results` allow larger pages (up to 5000 and 200 by default), return `total_annotations`/`total_predictions` on the first page only, and reject `review` and `with_comment`. `results` resolves storage URIs like `all` does; pass `resolve_uri=false` to skip that when the raw URIs are enough
 	Fields *ApiTasksListParamsFields `form:"fields,omitempty" json:"fields,omitempty"`
 
 	// Include Specify which fields to include in the response
@@ -20004,9 +20010,3 @@ type ApiProjectsMembersPausesUpdateMultipartRequestBody = PauseRequest
 
 // ApiPromptsCreateJSONRequestBody defines body for ApiPromptsCreate for application/json ContentType.
 type ApiPromptsCreateJSONRequestBody = ModelInterfaceRequest
-
-// ApiPromptsCreateFormdataRequestBody defines body for ApiPromptsCreate for application/x-www-form-urlencoded ContentType.
-type ApiPromptsCreateFormdataRequestBody = ModelInterfaceRequest
-
-// ApiPromptsCreateMultipartRequestBody defines body for ApiPromptsCreate for multipart/form-data ContentType.
-type ApiPromptsCreateMultipartRequestBody = ModelInterfaceRequest

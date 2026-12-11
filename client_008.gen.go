@@ -2131,6 +2131,8 @@ func (c *ClientWithResponses) ApiStoragesTypesRetrieveWithResponse(ctx context.C
 // - **Reviewer**: Task details optimized for review workflow
 // - **Annotator**: Task details filtered to show only user's own annotations and assignments
 //
+// To poll large projects, use `fields=status` (or `fields=results`) with a large `page_size` and `project` (not `view`: the filters stored on a view replace `query`). Always request `page=1` with a `query` filter on `filter:tasks:id` `greater` than the last id returned, and stop when a page comes back empty (the server may cap `page_size`, so a short page is not the end). Add `filter:tasks:updated_at` filters (`greater_or_equal` / `less`) to fetch only tasks changed in a time window; start each window slightly before the previous one ended and deduplicate by id, since timestamps are set before the write commits. Deleted tasks never appear in such a window. A page-number scan ends with a 404 for the page after the last. Servers without the presets treat `fields=status` / `fields=results` as `task_only`, which has no `annotations` key.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/tasks/ (the `ApiTasksList` operationId).
