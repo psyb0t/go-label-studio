@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.13.1, 2026-12-12
+
+- Added the endpoint `GET /api/tasks/{id}/people/`. `Client` has `ApiTasksPeopleRetrieve`, and `ClientWithResponses` has `ApiTasksPeopleRetrieveWithResponse`. The package also adds `ApiTasksPeopleRetrieveResponse`, `NewApiTasksPeopleRetrieveRequest` and `ParseApiTasksPeopleRetrieveResponse`.
+- Added `ApiTasksPeopleRetrieveParams` with the required field `Kind`, an `ApiTasksPeopleRetrieveParamsKind`. The enum has the values `ApiTasksPeopleRetrieveParamsKindAnnotators`, `ApiTasksPeopleRetrieveParamsKindCommentAuthors` and `ApiTasksPeopleRetrieveParamsKindReviewers`, and a `Valid` method.
+- Added the model `TaskPeople` with the field `People`, a `[]map[string]interface{}` that lists everyone behind one people column of a task.
+- Added the matching methods to `ClientInterface` and `ClientWithResponsesInterface`. Code that calls the clients is unaffected, but a custom type that implements either interface must add them.
+- Several generated types and methods moved between generated files. Their names and signatures are unchanged.
+
 ## v0.13.0, 2026-12-11
 
 - Added the values `ApiTasksListParamsFieldsStatus` (`status`) and `ApiTasksListParamsFieldsResults` (`results`) to `ApiTasksListParamsFields`, and to its `Valid` method. They are lighter task list presets for polling large projects.

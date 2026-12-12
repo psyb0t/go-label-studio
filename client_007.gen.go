@@ -1753,6 +1753,47 @@ func (r ApiTasksEventsCreateResponse) ContentType() string {
 	return ""
 }
 
+type ApiTasksPeopleRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TaskPeople
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApiTasksPeopleRetrieveResponse) GetJSON200() *TaskPeople {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiTasksPeopleRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiTasksPeopleRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApiTasksPeopleRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiTasksPeopleRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ApiTokenListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19970,49 +20011,4 @@ func (c *ClientWithResponses) ApiStoragesExportS3CreateWithResponse(ctx context.
 		return nil, err
 	}
 	return ParseApiStoragesExportS3CreateResponse(rsp)
-}
-
-// ApiStoragesExportS3CreateWithFormdataBodyWithResponse Create export storage
-//
-// Create a new S3 export storage connection to store annotations.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/s3 (the `ApiStoragesExportS3Create` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3CreateWithFormdataBodyWithResponse(ctx context.Context, body ApiStoragesExportS3CreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3CreateResponse, error) {
-	rsp, err := c.ApiStoragesExportS3CreateWithFormdataBody(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3CreateResponse(rsp)
-}
-
-// ApiStoragesExportS3ValidateCreateWithBodyWithResponse Validate export storage
-//
-// Validate a specific S3 export storage connection.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/s3/validate (the `ApiStoragesExportS3ValidateCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3ValidateCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3ValidateCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportS3ValidateCreateWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3ValidateCreateResponse(rsp)
-}
-
-// ApiStoragesExportS3ValidateCreateWithResponse Validate export storage
-//
-// Validate a specific S3 export storage connection.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/s3/validate (the `ApiStoragesExportS3ValidateCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3ValidateCreateWithResponse(ctx context.Context, body ApiStoragesExportS3ValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3ValidateCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportS3ValidateCreate(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3ValidateCreateResponse(rsp)
 }

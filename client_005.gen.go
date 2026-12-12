@@ -9591,6 +9591,63 @@ func NewApiTasksEventsCreateRequestWithBody(server string, id int, contentType s
 	return req, nil
 }
 
+// NewApiTasksPeopleRetrieveRequest constructs an http.Request for the ApiTasksPeopleRetrieve method
+func NewApiTasksPeopleRetrieveRequest(server string, id int, params *ApiTasksPeopleRetrieveParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/tasks/%s/people/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "kind", params.Kind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewApiTokenListRequest constructs an http.Request for the ApiTokenList method
 func NewApiTokenListRequest(server string, params *ApiTokenListParams) (*http.Request, error) {
 	var err error
@@ -24090,6 +24147,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/tasks/{id}/events/ (the `ApiTasksEventsCreate` operationId).
 	ApiTasksEventsCreateWithFormdataBodyWithResponse(ctx context.Context, id int, body ApiTasksEventsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiTasksEventsCreateResponse, error)
+
+	// ApiTasksPeopleRetrieveWithResponse List the people of a task
+	//
+	// Everyone behind one people column of the Data Manager for a task: annotators (who annotated or is assigned), reviewers (who reviewed or is assigned) or comment authors. The Data Manager task list returns only the first of them per task; this returns all, in the same shape.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/tasks/{id}/people/ (the `ApiTasksPeopleRetrieve` operationId).
+	ApiTasksPeopleRetrieveWithResponse(ctx context.Context, id int, params *ApiTasksPeopleRetrieveParams, reqEditors ...RequestEditorFn) (*ApiTasksPeopleRetrieveResponse, error)
 
 	// ApiTokenListWithResponse List API tokens
 	//

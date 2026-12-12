@@ -17,6 +17,40 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiLabelsDestroy Remove labels
+//
+// Remove labels from your project without updating the labeling configuration.
+//
+// Corresponds with DELETE /api/labels/{id}/ (the `ApiLabelsDestroy` operationId).
+func (c *Client) ApiLabelsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsDestroyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLabelsRetrieve Get label
+//
+//	Retrieve a specific custom label used for your project by its ID.
+//
+// Corresponds with GET /api/labels/{id}/ (the `ApiLabelsRetrieve` operationId).
+func (c *Client) ApiLabelsRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsRetrieveRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApiLabelsPartialUpdateWithBody Update labels
 //
 // Update labels used for your project without updating the labeling configuration.
@@ -17817,6 +17851,23 @@ func (c *Client) ApiTasksEventsCreateWithFormdataBody(ctx context.Context, id in
 	return c.Client.Do(req)
 }
 
+// ApiTasksPeopleRetrieve List the people of a task
+//
+// Everyone behind one people column of the Data Manager for a task: annotators (who annotated or is assigned), reviewers (who reviewed or is assigned) or comment authors. The Data Manager task list returns only the first of them per task; this returns all, in the same shape.
+//
+// Corresponds with GET /api/tasks/{id}/people/ (the `ApiTasksPeopleRetrieve` operationId).
+func (c *Client) ApiTasksPeopleRetrieve(ctx context.Context, id int, params *ApiTasksPeopleRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiTasksPeopleRetrieveRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApiTokenList List API tokens
 //
 // List all API tokens for the current user.
@@ -19972,71 +20023,4 @@ func NewApiAnnotationReviewsCreateRequest(server string, params *ApiAnnotationRe
 	}
 	bodyReader = bytes.NewReader(buf)
 	return NewApiAnnotationReviewsCreateRequestWithBody(server, params, "application/json", bodyReader)
-}
-
-// NewApiAnnotationReviewsCreateRequestWithFormdataBody calls the generic ApiAnnotationReviewsCreate builder with application/x-www-form-urlencoded body
-func NewApiAnnotationReviewsCreateRequestWithFormdataBody(server string, params *ApiAnnotationReviewsCreateParams, body ApiAnnotationReviewsCreateFormdataRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	bodyStr, err := runtime.MarshalForm(body, nil)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = strings.NewReader(bodyStr.Encode())
-	return NewApiAnnotationReviewsCreateRequestWithBody(server, params, "application/x-www-form-urlencoded", bodyReader)
-}
-
-// NewApiAnnotationReviewsCreateRequestWithBody constructs an http.Request for the ApiAnnotationReviewsCreate method, with any body, and a specified content type
-func NewApiAnnotationReviewsCreateRequestWithBody(server string, params *ApiAnnotationReviewsCreateParams, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/annotation-reviews/")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.AsyncPostprocess != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "async_postprocess", *params.AsyncPostprocess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
 }

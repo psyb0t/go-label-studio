@@ -2551,6 +2551,27 @@ func (e ApiTasksListParamsFields) Valid() bool {
 	}
 }
 
+// Defines values for ApiTasksPeopleRetrieveParamsKind.
+const (
+	ApiTasksPeopleRetrieveParamsKindAnnotators     ApiTasksPeopleRetrieveParamsKind = "annotators"
+	ApiTasksPeopleRetrieveParamsKindCommentAuthors ApiTasksPeopleRetrieveParamsKind = "comment_authors"
+	ApiTasksPeopleRetrieveParamsKindReviewers      ApiTasksPeopleRetrieveParamsKind = "reviewers"
+)
+
+// Valid indicates whether the value is a known member of the ApiTasksPeopleRetrieveParamsKind enum.
+func (e ApiTasksPeopleRetrieveParamsKind) Valid() bool {
+	switch e {
+	case ApiTasksPeopleRetrieveParamsKindAnnotators:
+		return true
+	case ApiTasksPeopleRetrieveParamsKindCommentAuthors:
+		return true
+	case ApiTasksPeopleRetrieveParamsKindReviewers:
+		return true
+	default:
+		return false
+	}
+}
+
 // AWSCustomFunctionUpdateRequest Serializer for updating AWS Lambda custom metric function.
 type AWSCustomFunctionUpdateRequest struct {
 	// Code The Python code for the custom metric function.
@@ -15873,6 +15894,12 @@ type TaskEventRequest struct {
 	Review *int `json:"review,omitempty"`
 }
 
+// TaskPeople Everyone behind one people column of a task, in the shape of the Data Manager cell entries.
+type TaskPeople struct {
+	// People One entry per person: user_id, the user fields the Data Manager shows (avatar, initials, username, email, first_name, last_name, last_activity) and, by kind, annotated and review, or reviewed.
+	People []map[string]interface{} `json:"people"`
+}
+
 // TaskSimple A ModelSerializer that takes additional arguments for
 // "fields", "omit" and "expand" in order to
 // control which fields are displayed, and whether to replace simple
@@ -18754,6 +18781,15 @@ type ApiTasksAnnotationsListParams struct {
 	Ordering *string `form:"ordering,omitempty" json:"ordering,omitempty"`
 }
 
+// ApiTasksPeopleRetrieveParams defines parameters for ApiTasksPeopleRetrieve.
+type ApiTasksPeopleRetrieveParams struct {
+	// Kind Which people to list
+	Kind ApiTasksPeopleRetrieveParamsKind `form:"kind" json:"kind"`
+}
+
+// ApiTasksPeopleRetrieveParamsKind defines parameters for ApiTasksPeopleRetrieve.
+type ApiTasksPeopleRetrieveParamsKind string
+
 // ApiTokenListParams defines parameters for ApiTokenList.
 type ApiTokenListParams struct {
 	// Ordering Which field to use when ordering the results.
@@ -19974,39 +20010,3 @@ type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBo
 
 // ApiProjectsLearningAssignmentsReorderPartialUpdateJSONRequestBody defines body for ApiProjectsLearningAssignmentsReorderPartialUpdate for application/json ContentType.
 type ApiProjectsLearningAssignmentsReorderPartialUpdateJSONRequestBody = PatchedProjectLearningAssignmentRequest
-
-// ApiProjectsLearningAssignmentsReorderPartialUpdateFormdataRequestBody defines body for ApiProjectsLearningAssignmentsReorderPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsLearningAssignmentsReorderPartialUpdateFormdataRequestBody = PatchedProjectLearningAssignmentRequest
-
-// ApiProjectsLearningAssignmentsReorderPartialUpdateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsReorderPartialUpdate for multipart/form-data ContentType.
-type ApiProjectsLearningAssignmentsReorderPartialUpdateMultipartRequestBody = PatchedProjectLearningAssignmentRequest
-
-// ApiProjectsMembersPausesCreateJSONRequestBody defines body for ApiProjectsMembersPausesCreate for application/json ContentType.
-type ApiProjectsMembersPausesCreateJSONRequestBody = PauseRequest
-
-// ApiProjectsMembersPausesCreateFormdataRequestBody defines body for ApiProjectsMembersPausesCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsMembersPausesCreateFormdataRequestBody = PauseRequest
-
-// ApiProjectsMembersPausesCreateMultipartRequestBody defines body for ApiProjectsMembersPausesCreate for multipart/form-data ContentType.
-type ApiProjectsMembersPausesCreateMultipartRequestBody = PauseRequest
-
-// ApiProjectsMembersPausesPartialUpdateJSONRequestBody defines body for ApiProjectsMembersPausesPartialUpdate for application/json ContentType.
-type ApiProjectsMembersPausesPartialUpdateJSONRequestBody = PatchedPauseRequest
-
-// ApiProjectsMembersPausesPartialUpdateFormdataRequestBody defines body for ApiProjectsMembersPausesPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsMembersPausesPartialUpdateFormdataRequestBody = PatchedPauseRequest
-
-// ApiProjectsMembersPausesPartialUpdateMultipartRequestBody defines body for ApiProjectsMembersPausesPartialUpdate for multipart/form-data ContentType.
-type ApiProjectsMembersPausesPartialUpdateMultipartRequestBody = PatchedPauseRequest
-
-// ApiProjectsMembersPausesUpdateJSONRequestBody defines body for ApiProjectsMembersPausesUpdate for application/json ContentType.
-type ApiProjectsMembersPausesUpdateJSONRequestBody = PauseRequest
-
-// ApiProjectsMembersPausesUpdateFormdataRequestBody defines body for ApiProjectsMembersPausesUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsMembersPausesUpdateFormdataRequestBody = PauseRequest
-
-// ApiProjectsMembersPausesUpdateMultipartRequestBody defines body for ApiProjectsMembersPausesUpdate for multipart/form-data ContentType.
-type ApiProjectsMembersPausesUpdateMultipartRequestBody = PauseRequest
-
-// ApiPromptsCreateJSONRequestBody defines body for ApiPromptsCreate for application/json ContentType.
-type ApiPromptsCreateJSONRequestBody = ModelInterfaceRequest

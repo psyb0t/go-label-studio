@@ -15,6 +15,73 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
+// NewApiAnnotationReviewsCreateRequestWithFormdataBody calls the generic ApiAnnotationReviewsCreate builder with application/x-www-form-urlencoded body
+func NewApiAnnotationReviewsCreateRequestWithFormdataBody(server string, params *ApiAnnotationReviewsCreateParams, body ApiAnnotationReviewsCreateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewApiAnnotationReviewsCreateRequestWithBody(server, params, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewApiAnnotationReviewsCreateRequestWithBody constructs an http.Request for the ApiAnnotationReviewsCreate method, with any body, and a specified content type
+func NewApiAnnotationReviewsCreateRequestWithBody(server string, params *ApiAnnotationReviewsCreateParams, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/annotation-reviews/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AsyncPostprocess != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "async_postprocess", *params.AsyncPostprocess, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewApiAnnotationReviewsDestroyRequest constructs an http.Request for the ApiAnnotationReviewsDestroy method
 func NewApiAnnotationReviewsDestroyRequest(server string, id int) (*http.Request, error) {
 	var err error

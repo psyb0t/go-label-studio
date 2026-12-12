@@ -15,6 +15,42 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiProjectsLearningAssignmentsReorderPartialUpdateFormdataRequestBody defines body for ApiProjectsLearningAssignmentsReorderPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsLearningAssignmentsReorderPartialUpdateFormdataRequestBody = PatchedProjectLearningAssignmentRequest
+
+// ApiProjectsLearningAssignmentsReorderPartialUpdateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsReorderPartialUpdate for multipart/form-data ContentType.
+type ApiProjectsLearningAssignmentsReorderPartialUpdateMultipartRequestBody = PatchedProjectLearningAssignmentRequest
+
+// ApiProjectsMembersPausesCreateJSONRequestBody defines body for ApiProjectsMembersPausesCreate for application/json ContentType.
+type ApiProjectsMembersPausesCreateJSONRequestBody = PauseRequest
+
+// ApiProjectsMembersPausesCreateFormdataRequestBody defines body for ApiProjectsMembersPausesCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsMembersPausesCreateFormdataRequestBody = PauseRequest
+
+// ApiProjectsMembersPausesCreateMultipartRequestBody defines body for ApiProjectsMembersPausesCreate for multipart/form-data ContentType.
+type ApiProjectsMembersPausesCreateMultipartRequestBody = PauseRequest
+
+// ApiProjectsMembersPausesPartialUpdateJSONRequestBody defines body for ApiProjectsMembersPausesPartialUpdate for application/json ContentType.
+type ApiProjectsMembersPausesPartialUpdateJSONRequestBody = PatchedPauseRequest
+
+// ApiProjectsMembersPausesPartialUpdateFormdataRequestBody defines body for ApiProjectsMembersPausesPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsMembersPausesPartialUpdateFormdataRequestBody = PatchedPauseRequest
+
+// ApiProjectsMembersPausesPartialUpdateMultipartRequestBody defines body for ApiProjectsMembersPausesPartialUpdate for multipart/form-data ContentType.
+type ApiProjectsMembersPausesPartialUpdateMultipartRequestBody = PatchedPauseRequest
+
+// ApiProjectsMembersPausesUpdateJSONRequestBody defines body for ApiProjectsMembersPausesUpdate for application/json ContentType.
+type ApiProjectsMembersPausesUpdateJSONRequestBody = PauseRequest
+
+// ApiProjectsMembersPausesUpdateFormdataRequestBody defines body for ApiProjectsMembersPausesUpdate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsMembersPausesUpdateFormdataRequestBody = PauseRequest
+
+// ApiProjectsMembersPausesUpdateMultipartRequestBody defines body for ApiProjectsMembersPausesUpdate for multipart/form-data ContentType.
+type ApiProjectsMembersPausesUpdateMultipartRequestBody = PauseRequest
+
+// ApiPromptsCreateJSONRequestBody defines body for ApiPromptsCreate for application/json ContentType.
+type ApiPromptsCreateJSONRequestBody = ModelInterfaceRequest
+
 // ApiPromptsCreateFormdataRequestBody defines body for ApiPromptsCreate for application/x-www-form-urlencoded ContentType.
 type ApiPromptsCreateFormdataRequestBody = ModelInterfaceRequest
 
@@ -14745,6 +14781,13 @@ type ClientInterface interface {
 	// Corresponds with POST /api/tasks/{id}/events/ (the `ApiTasksEventsCreate` operationId).
 	ApiTasksEventsCreateWithFormdataBody(ctx context.Context, id int, body ApiTasksEventsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ApiTasksPeopleRetrieve List the people of a task
+	//
+	// Everyone behind one people column of the Data Manager for a task: annotators (who annotated or is assigned), reviewers (who reviewed or is assigned) or comment authors. The Data Manager task list returns only the first of them per task; this returns all, in the same shape.
+	//
+	// Corresponds with GET /api/tasks/{id}/people/ (the `ApiTasksPeopleRetrieve` operationId).
+	ApiTasksPeopleRetrieve(ctx context.Context, id int, params *ApiTasksPeopleRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ApiTokenList List API tokens
 	//
 	// List all API tokens for the current user.
@@ -19976,40 +20019,6 @@ func (c *Client) ApiLabelsBulkCreate(ctx context.Context, body ApiLabelsBulkCrea
 // Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
 func (c *Client) ApiLabelsBulkCreateWithFormdataBody(ctx context.Context, body ApiLabelsBulkCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiLabelsBulkCreateRequestWithFormdataBody(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsDestroy Remove labels
-//
-// Remove labels from your project without updating the labeling configuration.
-//
-// Corresponds with DELETE /api/labels/{id}/ (the `ApiLabelsDestroy` operationId).
-func (c *Client) ApiLabelsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsDestroyRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsRetrieve Get label
-//
-//	Retrieve a specific custom label used for your project by its ID.
-//
-// Corresponds with GET /api/labels/{id}/ (the `ApiLabelsRetrieve` operationId).
-func (c *Client) ApiLabelsRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsRetrieveRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}

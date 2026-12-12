@@ -13,6 +13,51 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiStoragesExportS3CreateWithFormdataBodyWithResponse Create export storage
+//
+// Create a new S3 export storage connection to store annotations.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/s3 (the `ApiStoragesExportS3Create` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3CreateWithFormdataBodyWithResponse(ctx context.Context, body ApiStoragesExportS3CreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3CreateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3CreateWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3CreateResponse(rsp)
+}
+
+// ApiStoragesExportS3ValidateCreateWithBodyWithResponse Validate export storage
+//
+// Validate a specific S3 export storage connection.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/s3/validate (the `ApiStoragesExportS3ValidateCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3ValidateCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3ValidateCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3ValidateCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3ValidateCreateResponse(rsp)
+}
+
+// ApiStoragesExportS3ValidateCreateWithResponse Validate export storage
+//
+// Validate a specific S3 export storage connection.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/s3/validate (the `ApiStoragesExportS3ValidateCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3ValidateCreateWithResponse(ctx context.Context, body ApiStoragesExportS3ValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3ValidateCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3ValidateCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3ValidateCreateResponse(rsp)
+}
+
 // ApiStoragesExportS3ValidateCreateWithFormdataBodyWithResponse Validate export storage
 //
 // Validate a specific S3 export storage connection.
@@ -2553,6 +2598,21 @@ func (c *ClientWithResponses) ApiTasksEventsCreateWithFormdataBodyWithResponse(c
 		return nil, err
 	}
 	return ParseApiTasksEventsCreateResponse(rsp)
+}
+
+// ApiTasksPeopleRetrieveWithResponse List the people of a task
+//
+// Everyone behind one people column of the Data Manager for a task: annotators (who annotated or is assigned), reviewers (who reviewed or is assigned) or comment authors. The Data Manager task list returns only the first of them per task; this returns all, in the same shape.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/tasks/{id}/people/ (the `ApiTasksPeopleRetrieve` operationId).
+func (c *ClientWithResponses) ApiTasksPeopleRetrieveWithResponse(ctx context.Context, id int, params *ApiTasksPeopleRetrieveParams, reqEditors ...RequestEditorFn) (*ApiTasksPeopleRetrieveResponse, error) {
+	rsp, err := c.ApiTasksPeopleRetrieve(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiTasksPeopleRetrieveResponse(rsp)
 }
 
 // ApiTokenListWithResponse List API tokens
@@ -17173,6 +17233,32 @@ func ParseApiTasksEventsCreateResponse(rsp *http.Response) (*ApiTasksEventsCreat
 
 	case rsp.StatusCode == 404:
 		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseApiTasksPeopleRetrieveResponse parses an HTTP response from a ApiTasksPeopleRetrieveWithResponse call
+func ParseApiTasksPeopleRetrieveResponse(rsp *http.Response) (*ApiTasksPeopleRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiTasksPeopleRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TaskPeople
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
 
 	}
 
