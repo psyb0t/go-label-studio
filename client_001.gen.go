@@ -3157,6 +3157,9 @@ type Annotation struct {
 	// LeadTime How much time it took to annotate the task
 	LeadTime *float64 `json:"lead_time,omitempty"`
 
+	// LockedAnswers For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+	LockedAnswers interface{} `json:"locked_answers,omitempty"`
+
 	// ParentAnnotation Points to the parent annotation from which this annotation was created
 	ParentAnnotation *int `json:"parent_annotation,omitempty"`
 
@@ -3227,6 +3230,9 @@ type AnnotationBulkSerializerWithSelectedItemsRequest struct {
 
 	// LeadTime How much time it took to annotate the task
 	LeadTime *float64 `json:"lead_time,omitempty"`
+
+	// LockedAnswers For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+	LockedAnswers interface{} `json:"locked_answers,omitempty"`
 
 	// ParentAnnotation Points to the parent annotation from which this annotation was created
 	ParentAnnotation *int `json:"parent_annotation,omitempty"`
@@ -3379,6 +3385,9 @@ type AnnotationRequest struct {
 
 	// LeadTime How much time it took to annotate the task
 	LeadTime *float64 `json:"lead_time,omitempty"`
+
+	// LockedAnswers For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+	LockedAnswers interface{} `json:"locked_answers,omitempty"`
 
 	// ParentAnnotation Points to the parent annotation from which this annotation was created
 	ParentAnnotation *int `json:"parent_annotation,omitempty"`
@@ -11373,6 +11382,9 @@ type PatchedAnnotationRequest struct {
 
 	// LeadTime How much time it took to annotate the task
 	LeadTime *float64 `json:"lead_time,omitempty"`
+
+	// LockedAnswers For a partial annotation, the answers it was given pre-selected and locked, as result items. Never part of the result. Null when none
+	LockedAnswers interface{} `json:"locked_answers,omitempty"`
 
 	// ParentAnnotation Points to the parent annotation from which this annotation was created
 	ParentAnnotation *int `json:"parent_annotation,omitempty"`
@@ -19998,15 +20010,3 @@ type ApiProjectsLearningAssignmentsCreateFormdataRequestBody = ProjectLearningAs
 
 // ApiProjectsLearningAssignmentsCreateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsCreate for multipart/form-data ContentType.
 type ApiProjectsLearningAssignmentsCreateMultipartRequestBody = ProjectLearningAssignmentCreateRequest
-
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateJSONRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for application/json ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateJSONRequestBody = PatchedProjectCoursesEnabledRequest
-
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateFormdataRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateFormdataRequestBody = PatchedProjectCoursesEnabledRequest
-
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for multipart/form-data ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBody = PatchedProjectCoursesEnabledRequest
-
-// ApiProjectsLearningAssignmentsReorderPartialUpdateJSONRequestBody defines body for ApiProjectsLearningAssignmentsReorderPartialUpdate for application/json ContentType.
-type ApiProjectsLearningAssignmentsReorderPartialUpdateJSONRequestBody = PatchedProjectLearningAssignmentRequest

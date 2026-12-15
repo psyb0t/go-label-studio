@@ -2,6 +2,11 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.13.2, 2026-12-15
+
+- Added the field `LockedAnswers` (`interface{}`, JSON `locked_answers`) to `Annotation`, `AnnotationRequest`, `AnnotationBulkSerializerWithSelectedItemsRequest` and `PatchedAnnotationRequest`. For a partial annotation, it holds the answers that were pre-selected and locked, as result items. It is never part of the result.
+- Several generated types and methods moved between generated files. Their names and signatures are unchanged.
+
 ## v0.13.1, 2026-12-12
 
 - Added the endpoint `GET /api/tasks/{id}/people/`. `Client` has `ApiTasksPeopleRetrieve`, and `ClientWithResponses` has `ApiTasksPeopleRetrieveWithResponse`. The package also adds `ApiTasksPeopleRetrieveResponse`, `NewApiTasksPeopleRetrieveRequest` and `ParseApiTasksPeopleRetrieveResponse`.
