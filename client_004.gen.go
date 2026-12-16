@@ -15,17 +15,6 @@ import (
 	"github.com/oapi-codegen/runtime"
 )
 
-// NewApiAnnotationReviewsCreateRequest calls the generic ApiAnnotationReviewsCreate builder with application/json body
-func NewApiAnnotationReviewsCreateRequest(server string, params *ApiAnnotationReviewsCreateParams, body ApiAnnotationReviewsCreateJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewApiAnnotationReviewsCreateRequestWithBody(server, params, "application/json", bodyReader)
-}
-
 // NewApiAnnotationReviewsCreateRequestWithFormdataBody calls the generic ApiAnnotationReviewsCreate builder with application/x-www-form-urlencoded body
 func NewApiAnnotationReviewsCreateRequestWithFormdataBody(server string, params *ApiAnnotationReviewsCreateParams, body ApiAnnotationReviewsCreateFormdataRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader

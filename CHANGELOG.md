@@ -2,6 +2,12 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.14.0, 2026-12-16
+
+- Changed the type of `Annotation.LockedAnswers` from `interface{}` to `*[]map[string]interface{}`. Code that reads or sets the field must change.
+- Removed the field `LockedAnswers` from `AnnotationRequest`, `AnnotationBulkSerializerWithSelectedItemsRequest` and `PatchedAnnotationRequest`. The field is now read only on `Annotation`.
+- Several generated types and methods moved between generated files. Their names and signatures are unchanged.
+
 ## v0.13.2, 2026-12-15
 
 - Added the field `LockedAnswers` (`interface{}`, JSON `locked_answers`) to `Annotation`, `AnnotationRequest`, `AnnotationBulkSerializerWithSelectedItemsRequest` and `PatchedAnnotationRequest`. For a partial annotation, it holds the answers that were pre-selected and locked, as result items. It is never part of the result.

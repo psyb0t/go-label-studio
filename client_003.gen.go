@@ -17,25 +17,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// ApiLabelsBulkCreateWithFormdataBody Bulk update labels
-//
-//	If you want to update the labels in saved annotations, use this endpoint.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
-func (c *Client) ApiLabelsBulkCreateWithFormdataBody(ctx context.Context, body ApiLabelsBulkCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsBulkCreateRequestWithFormdataBody(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ApiLabelsDestroy Remove labels
 //
 // Remove labels from your project without updating the labeling configuration.
@@ -20031,4 +20012,15 @@ func NewApiAnnotationReviewsListRequest(server string, params *ApiAnnotationRevi
 	}
 
 	return req, nil
+}
+
+// NewApiAnnotationReviewsCreateRequest calls the generic ApiAnnotationReviewsCreate builder with application/json body
+func NewApiAnnotationReviewsCreateRequest(server string, params *ApiAnnotationReviewsCreateParams, body ApiAnnotationReviewsCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewApiAnnotationReviewsCreateRequestWithBody(server, params, "application/json", bodyReader)
 }

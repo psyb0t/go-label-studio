@@ -15,15 +15,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateJSONRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for application/json ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateJSONRequestBody = PatchedProjectCoursesEnabledRequest
-
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateFormdataRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateFormdataRequestBody = PatchedProjectCoursesEnabledRequest
-
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for multipart/form-data ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBody = PatchedProjectCoursesEnabledRequest
-
 // ApiProjectsLearningAssignmentsReorderPartialUpdateJSONRequestBody defines body for ApiProjectsLearningAssignmentsReorderPartialUpdate for application/json ContentType.
 type ApiProjectsLearningAssignmentsReorderPartialUpdateJSONRequestBody = PatchedProjectLearningAssignmentRequest
 
@@ -20012,6 +20003,25 @@ func (c *Client) ApiLabelsBulkCreateWithBody(ctx context.Context, contentType st
 // Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
 func (c *Client) ApiLabelsBulkCreate(ctx context.Context, body ApiLabelsBulkCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiLabelsBulkCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLabelsBulkCreateWithFormdataBody Bulk update labels
+//
+//	If you want to update the labels in saved annotations, use this endpoint.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
+func (c *Client) ApiLabelsBulkCreateWithFormdataBody(ctx context.Context, body ApiLabelsBulkCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsBulkCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
