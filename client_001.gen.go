@@ -574,6 +574,33 @@ func (e FsmBackfillJobStatusEnum) Valid() bool {
 	}
 }
 
+// Defines values for GranularityEnum.
+const (
+	GranularityEnumDaily   GranularityEnum = "daily"
+	GranularityEnumHourly  GranularityEnum = "hourly"
+	GranularityEnumMonthly GranularityEnum = "monthly"
+	GranularityEnumWeekly  GranularityEnum = "weekly"
+	GranularityEnumYearly  GranularityEnum = "yearly"
+)
+
+// Valid indicates whether the value is a known member of the GranularityEnum enum.
+func (e GranularityEnum) Valid() bool {
+	switch e {
+	case GranularityEnumDaily:
+		return true
+	case GranularityEnumHourly:
+		return true
+	case GranularityEnumMonthly:
+		return true
+	case GranularityEnumWeekly:
+		return true
+	case GranularityEnumYearly:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for HistoryPinKindEnum.
 const (
 	HistoryPinKindEnumBeforeRestore HistoryPinKindEnum = "before_restore"
@@ -2272,6 +2299,33 @@ func (e ApiProjectsAnalyticsDataQualityAgreementAnalysisConfusionMatrixRetrieveP
 	case ApiProjectsAnalyticsDataQualityAgreementAnalysisConfusionMatrixRetrieveParamsModeAll:
 		return true
 	case ApiProjectsAnalyticsDataQualityAgreementAnalysisConfusionMatrixRetrieveParamsModeGroundTruth:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity.
+const (
+	ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityDaily   ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity = "daily"
+	ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityHourly  ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity = "hourly"
+	ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityMonthly ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity = "monthly"
+	ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityWeekly  ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity = "weekly"
+	ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityYearly  ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity = "yearly"
+)
+
+// Valid indicates whether the value is a known member of the ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity enum.
+func (e ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity) Valid() bool {
+	switch e {
+	case ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityDaily:
+		return true
+	case ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityHourly:
+		return true
+	case ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityMonthly:
+		return true
+	case ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityWeekly:
+		return true
+	case ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularityYearly:
 		return true
 	default:
 		return false
@@ -4919,6 +4973,41 @@ type DataQualityAgreementDistribution struct {
 	TotalTasks        int      `json:"total_tasks"`
 }
 
+// DataQualityAgreementOverTime defines model for DataQualityAgreementOverTime.
+type DataQualityAgreementOverTime struct {
+	AgreementThreshold *float64                                `json:"agreement_threshold"`
+	Buckets            []time.Time                             `json:"buckets"`
+	Dimensions         []DataQualityAgreementOverTimeDimension `json:"dimensions"`
+	End                time.Time                               `json:"end"`
+
+	// Granularity * `hourly` - hourly
+	// * `daily` - daily
+	// * `weekly` - weekly
+	// * `monthly` - monthly
+	// * `yearly` - yearly
+	Granularity GranularityEnum                    `json:"granularity"`
+	Overall     DataQualityAgreementOverTimeSeries `json:"overall"`
+	Start       time.Time                          `json:"start"`
+	TaskCounts  []int                              `json:"task_counts"`
+}
+
+// DataQualityAgreementOverTimeDimension defines model for DataQualityAgreementOverTimeDimension.
+type DataQualityAgreementOverTimeDimension struct {
+	Average    *float64   `json:"average"`
+	ControlTag *string    `json:"control_tag,omitempty"`
+	FromName   string     `json:"from_name"`
+	Name       string     `json:"name"`
+	TrendDelta *float64   `json:"trend_delta"`
+	Values     []*float64 `json:"values"`
+}
+
+// DataQualityAgreementOverTimeSeries defines model for DataQualityAgreementOverTimeSeries.
+type DataQualityAgreementOverTimeSeries struct {
+	Average    *float64   `json:"average"`
+	TrendDelta *float64   `json:"trend_delta"`
+	Values     []*float64 `json:"values"`
+}
+
 // DataQualityConfusionPair defines model for DataQualityConfusionPair.
 type DataQualityConfusionPair struct {
 	Actual   string  `json:"actual"`
@@ -6592,6 +6681,13 @@ type GCSWIFImportStorageRequest struct {
 	// UseBlobUrls Interpret objects as BLOBs and generate URLs
 	UseBlobUrls *bool `json:"use_blob_urls,omitempty"`
 }
+
+// GranularityEnum * `hourly` - hourly
+// * `daily` - daily
+// * `weekly` - weekly
+// * `monthly` - monthly
+// * `yearly` - yearly
+type GranularityEnum string
 
 // HistoryAnchorUnavailable defines model for HistoryAnchorUnavailable.
 type HistoryAnchorUnavailable struct {
@@ -17691,6 +17787,24 @@ type ApiProjectsAnalyticsDataQualityAgreementAnalysisConfusionMatrixRetrievePara
 // ApiProjectsAnalyticsDataQualityAgreementAnalysisConfusionMatrixRetrieveParamsMode defines parameters for ApiProjectsAnalyticsDataQualityAgreementAnalysisConfusionMatrixRetrieve.
 type ApiProjectsAnalyticsDataQualityAgreementAnalysisConfusionMatrixRetrieveParamsMode string
 
+// ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParams defines parameters for ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve.
+type ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParams struct {
+	// End End of date range (ISO-8601). Defaults to now.
+	End *time.Time `form:"end,omitempty" json:"end,omitempty"`
+
+	// Granularity Bucket granularity; inferred from date range when omitted.
+	Granularity *ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity `form:"granularity,omitempty" json:"granularity,omitempty"`
+
+	// Start Start of date range (ISO-8601). Defaults to 30 days before end.
+	Start *time.Time `form:"start,omitempty" json:"start,omitempty"`
+
+	// Tz IANA timezone name for bucket boundaries (defaults to UTC).
+	Tz *string `form:"tz,omitempty" json:"tz,omitempty"`
+}
+
+// ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity defines parameters for ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve.
+type ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity string
+
 // ApiProjectsAnnotationHistoryListParams defines parameters for ApiProjectsAnnotationHistoryList.
 type ApiProjectsAnnotationHistoryListParams struct {
 	// CreatedAtFrom Filter for annotation history items created at or after the ISO 8601 formatted date (YYYY-MM-DDTHH:MM:SS)
@@ -19896,117 +20010,3 @@ type ApiProjectsMembersBulkCreateJSONRequestBody = ProjectMemberBulkAssignReques
 
 // ApiProjectsMembersBulkCreateFormdataRequestBody defines body for ApiProjectsMembersBulkCreate for application/x-www-form-urlencoded ContentType.
 type ApiProjectsMembersBulkCreateFormdataRequestBody = ProjectMemberBulkAssignRequest
-
-// ApiProjectsMembersBulkCreateMultipartRequestBody defines body for ApiProjectsMembersBulkCreate for multipart/form-data ContentType.
-type ApiProjectsMembersBulkCreateMultipartRequestBody = ProjectMemberBulkAssignRequest
-
-// ApiProjectsMetricparamCreateJSONRequestBody defines body for ApiProjectsMetricparamCreate for application/json ContentType.
-type ApiProjectsMetricparamCreateJSONRequestBody = MetricParamUpdateRequest
-
-// ApiProjectsMetricparamCreateFormdataRequestBody defines body for ApiProjectsMetricparamCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsMetricparamCreateFormdataRequestBody = MetricParamUpdateRequest
-
-// ApiProjectsMetricparamCreateMultipartRequestBody defines body for ApiProjectsMetricparamCreate for multipart/form-data ContentType.
-type ApiProjectsMetricparamCreateMultipartRequestBody = MetricParamUpdateRequest
-
-// ApiProjectsProjectExtraParamsCreateJSONRequestBody defines body for ApiProjectsProjectExtraParamsCreate for application/json ContentType.
-type ApiProjectsProjectExtraParamsCreateJSONRequestBody = LseProjectParamsRequest
-
-// ApiProjectsProjectExtraParamsCreateFormdataRequestBody defines body for ApiProjectsProjectExtraParamsCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsProjectExtraParamsCreateFormdataRequestBody = LseProjectParamsRequest
-
-// ApiProjectsProjectExtraParamsCreateMultipartRequestBody defines body for ApiProjectsProjectExtraParamsCreate for multipart/form-data ContentType.
-type ApiProjectsProjectExtraParamsCreateMultipartRequestBody = LseProjectParamsRequest
-
-// ApiProjectsReviewRoutingRulesBulkCreateJSONRequestBody defines body for ApiProjectsReviewRoutingRulesBulkCreate for application/json ContentType.
-type ApiProjectsReviewRoutingRulesBulkCreateJSONRequestBody = ReviewRoutingRulesReplaceRequest
-
-// ApiProjectsReviewRoutingRulesBulkCreateFormdataRequestBody defines body for ApiProjectsReviewRoutingRulesBulkCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsReviewRoutingRulesBulkCreateFormdataRequestBody = ReviewRoutingRulesReplaceRequest
-
-// ApiProjectsReviewRoutingRulesBulkCreateMultipartRequestBody defines body for ApiProjectsReviewRoutingRulesBulkCreate for multipart/form-data ContentType.
-type ApiProjectsReviewRoutingRulesBulkCreateMultipartRequestBody = ReviewRoutingRulesReplaceRequest
-
-// ApiProjectsTasksAssigneesBulkCreateJSONRequestBody defines body for ApiProjectsTasksAssigneesBulkCreate for application/json ContentType.
-type ApiProjectsTasksAssigneesBulkCreateJSONRequestBody = BulkTaskAssigneesRequestRequest
-
-// ApiProjectsTasksAssigneesBulkCreateFormdataRequestBody defines body for ApiProjectsTasksAssigneesBulkCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsTasksAssigneesBulkCreateFormdataRequestBody = BulkTaskAssigneesRequestRequest
-
-// ApiProjectsTasksAssigneesBulkCreateMultipartRequestBody defines body for ApiProjectsTasksAssigneesBulkCreate for multipart/form-data ContentType.
-type ApiProjectsTasksAssigneesBulkCreateMultipartRequestBody = BulkTaskAssigneesRequestRequest
-
-// ApiProjectsTasksDataColumnCreateJSONRequestBody defines body for ApiProjectsTasksDataColumnCreate for application/json ContentType.
-type ApiProjectsTasksDataColumnCreateJSONRequestBody = TaskDataColumnRequest
-
-// ApiProjectsTasksAssigneesPartialUpdateJSONRequestBody defines body for ApiProjectsTasksAssigneesPartialUpdate for application/json ContentType.
-type ApiProjectsTasksAssigneesPartialUpdateJSONRequestBody = PatchedTaskAssigneesMutationRequest
-
-// ApiProjectsTasksAssigneesPartialUpdateFormdataRequestBody defines body for ApiProjectsTasksAssigneesPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsTasksAssigneesPartialUpdateFormdataRequestBody = PatchedTaskAssigneesMutationRequest
-
-// ApiProjectsTasksAssigneesPartialUpdateMultipartRequestBody defines body for ApiProjectsTasksAssigneesPartialUpdate for multipart/form-data ContentType.
-type ApiProjectsTasksAssigneesPartialUpdateMultipartRequestBody = PatchedTaskAssigneesMutationRequest
-
-// ApiProjectsTasksAssigneesCreateJSONRequestBody defines body for ApiProjectsTasksAssigneesCreate for application/json ContentType.
-type ApiProjectsTasksAssigneesCreateJSONRequestBody = TaskAssigneesMutationRequest
-
-// ApiProjectsTasksAssigneesCreateFormdataRequestBody defines body for ApiProjectsTasksAssigneesCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsTasksAssigneesCreateFormdataRequestBody = TaskAssigneesMutationRequest
-
-// ApiProjectsTasksAssigneesCreateMultipartRequestBody defines body for ApiProjectsTasksAssigneesCreate for multipart/form-data ContentType.
-type ApiProjectsTasksAssigneesCreateMultipartRequestBody = TaskAssigneesMutationRequest
-
-// ApiProjectsValidateLabelConfigJSONRequestBody defines body for ApiProjectsValidateLabelConfig for application/json ContentType.
-type ApiProjectsValidateLabelConfigJSONRequestBody = ProjectLabelConfigRequest
-
-// ApiProjectsValidateLabelConfigFormdataRequestBody defines body for ApiProjectsValidateLabelConfig for application/x-www-form-urlencoded ContentType.
-type ApiProjectsValidateLabelConfigFormdataRequestBody = ProjectLabelConfigRequest
-
-// ApiProjectsValidateLabelConfigMultipartRequestBody defines body for ApiProjectsValidateLabelConfig for multipart/form-data ContentType.
-type ApiProjectsValidateLabelConfigMultipartRequestBody = ProjectLabelConfigRequest
-
-// ApiProjectsDimensionsCreateJSONRequestBody defines body for ApiProjectsDimensionsCreate for application/json ContentType.
-type ApiProjectsDimensionsCreateJSONRequestBody = DimensionCreateRequest
-
-// ApiProjectsDimensionsCreateFormdataRequestBody defines body for ApiProjectsDimensionsCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsDimensionsCreateFormdataRequestBody = DimensionCreateRequest
-
-// ApiProjectsDimensionsCreateMultipartRequestBody defines body for ApiProjectsDimensionsCreate for multipart/form-data ContentType.
-type ApiProjectsDimensionsCreateMultipartRequestBody = DimensionCreateRequest
-
-// ApiProjectsDimensionsPartialUpdateJSONRequestBody defines body for ApiProjectsDimensionsPartialUpdate for application/json ContentType.
-type ApiProjectsDimensionsPartialUpdateJSONRequestBody = PatchedDimensionRequest
-
-// ApiProjectsDimensionsPartialUpdateFormdataRequestBody defines body for ApiProjectsDimensionsPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsDimensionsPartialUpdateFormdataRequestBody = PatchedDimensionRequest
-
-// ApiProjectsDimensionsPartialUpdateMultipartRequestBody defines body for ApiProjectsDimensionsPartialUpdate for multipart/form-data ContentType.
-type ApiProjectsDimensionsPartialUpdateMultipartRequestBody = PatchedDimensionRequest
-
-// ApiProjectsDimensionsUpdateJSONRequestBody defines body for ApiProjectsDimensionsUpdate for application/json ContentType.
-type ApiProjectsDimensionsUpdateJSONRequestBody = DimensionRequest
-
-// ApiProjectsDimensionsUpdateFormdataRequestBody defines body for ApiProjectsDimensionsUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsDimensionsUpdateFormdataRequestBody = DimensionRequest
-
-// ApiProjectsDimensionsUpdateMultipartRequestBody defines body for ApiProjectsDimensionsUpdate for multipart/form-data ContentType.
-type ApiProjectsDimensionsUpdateMultipartRequestBody = DimensionRequest
-
-// ApiProjectsLearningAssignmentsCreateJSONRequestBody defines body for ApiProjectsLearningAssignmentsCreate for application/json ContentType.
-type ApiProjectsLearningAssignmentsCreateJSONRequestBody = ProjectLearningAssignmentCreateRequest
-
-// ApiProjectsLearningAssignmentsCreateFormdataRequestBody defines body for ApiProjectsLearningAssignmentsCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsLearningAssignmentsCreateFormdataRequestBody = ProjectLearningAssignmentCreateRequest
-
-// ApiProjectsLearningAssignmentsCreateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsCreate for multipart/form-data ContentType.
-type ApiProjectsLearningAssignmentsCreateMultipartRequestBody = ProjectLearningAssignmentCreateRequest
-
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateJSONRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for application/json ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateJSONRequestBody = PatchedProjectCoursesEnabledRequest
-
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateFormdataRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateFormdataRequestBody = PatchedProjectCoursesEnabledRequest
-
-// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for multipart/form-data ContentType.
-type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBody = PatchedProjectCoursesEnabledRequest

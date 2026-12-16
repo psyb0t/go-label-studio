@@ -17,6 +17,137 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiLabelsList List labels
+//
+// List all custom labels added to your project separately from the labeling configuration.
+//
+// Corresponds with GET /api/labels/ (the `ApiLabelsList` operationId).
+func (c *Client) ApiLabelsList(ctx context.Context, params *ApiLabelsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLabelsCreateWithBody Create labels
+//
+// Add labels to your project without updating the labeling configuration.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/labels/ (the `ApiLabelsCreate` operationId).
+func (c *Client) ApiLabelsCreateWithBody(ctx context.Context, params *ApiLabelsCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsCreateRequestWithBody(c.Server, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLabelsCreate Create labels
+//
+// Add labels to your project without updating the labeling configuration.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/labels/ (the `ApiLabelsCreate` operationId).
+func (c *Client) ApiLabelsCreate(ctx context.Context, params *ApiLabelsCreateParams, body ApiLabelsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsCreateRequest(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLabelsCreateWithFormdataBody Create labels
+//
+// Add labels to your project without updating the labeling configuration.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Corresponds with POST /api/labels/ (the `ApiLabelsCreate` operationId).
+func (c *Client) ApiLabelsCreateWithFormdataBody(ctx context.Context, params *ApiLabelsCreateParams, body ApiLabelsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsCreateRequestWithFormdataBody(c.Server, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLabelsBulkCreateWithBody Bulk update labels
+//
+//	If you want to update the labels in saved annotations, use this endpoint.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
+func (c *Client) ApiLabelsBulkCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsBulkCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLabelsBulkCreate Bulk update labels
+//
+//	If you want to update the labels in saved annotations, use this endpoint.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
+func (c *Client) ApiLabelsBulkCreate(ctx context.Context, body ApiLabelsBulkCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsBulkCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiLabelsBulkCreateWithFormdataBody Bulk update labels
+//
+//	If you want to update the labels in saved annotations, use this endpoint.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
+func (c *Client) ApiLabelsBulkCreateWithFormdataBody(ctx context.Context, body ApiLabelsBulkCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiLabelsBulkCreateRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ApiLabelsDestroy Remove labels
 //
 // Remove labels from your project without updating the labeling configuration.
@@ -5659,6 +5790,31 @@ func (c *Client) ApiProjectsAnalyticsDataQualityAgreementAnalysisDimensionsRetri
 // Corresponds with GET /api/projects/{id}/analytics/data-quality/agreement-analysis/distribution (the `ApiProjectsAnalyticsDataQualityAgreementAnalysisDistributionRetrieve` operationId).
 func (c *Client) ApiProjectsAnalyticsDataQualityAgreementAnalysisDistributionRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiProjectsAnalyticsDataQualityAgreementAnalysisDistributionRetrieveRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve ✨ Data quality: agreement over time
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Returns bucketed overall and per-dimension agreement time series across tasks with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
+//
+// Corresponds with GET /api/projects/{id}/analytics/data-quality/agreement-analysis/over-time (the `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve` operationId).
+func (c *Client) ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve(ctx context.Context, id int, params *ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -19900,127 +20056,4 @@ func NewApiAnnotationHistoryListRequest(server string, params *ApiAnnotationHist
 	}
 
 	return req, nil
-}
-
-// NewApiAnnotationHistoryRetrieveRequest constructs an http.Request for the ApiAnnotationHistoryRetrieve method
-func NewApiAnnotationHistoryRetrieveRequest(server string, id int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/annotation-history/%s/", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewApiAnnotationReviewsListRequest constructs an http.Request for the ApiAnnotationReviewsList method
-func NewApiAnnotationReviewsListRequest(server string, params *ApiAnnotationReviewsListParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/annotation-reviews/")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Annotation != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "annotation", *params.Annotation, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.AnnotationTaskProject != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "annotation__task__project", *params.AnnotationTaskProject, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Ordering != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ordering", *params.Ordering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewApiAnnotationReviewsCreateRequest calls the generic ApiAnnotationReviewsCreate builder with application/json body
-func NewApiAnnotationReviewsCreateRequest(server string, params *ApiAnnotationReviewsCreateParams, body ApiAnnotationReviewsCreateJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewApiAnnotationReviewsCreateRequestWithBody(server, params, "application/json", bodyReader)
 }

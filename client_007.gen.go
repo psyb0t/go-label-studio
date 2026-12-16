@@ -12,6 +12,47 @@ import (
 )
 
 // StatusCode returns HTTPResponse.StatusCode
+func (r ApiStoragesGcsSaSyncCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiStoragesGcsSaSyncCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApiStoragesGcswifListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]GCSWIFImportStorage
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApiStoragesGcswifListResponse) GetJSON200() *[]GCSWIFImportStorage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiStoragesGcswifListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiStoragesGcswifListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
 func (r ApiStoragesGcswifListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
@@ -12106,6 +12147,29 @@ func (c *ClientWithResponses) ApiProjectsAnalyticsDataQualityAgreementAnalysisDi
 	return ParseApiProjectsAnalyticsDataQualityAgreementAnalysisDistributionRetrieveResponse(rsp)
 }
 
+// ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveWithResponse ✨ Data quality: agreement over time
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Returns bucketed overall and per-dimension agreement time series across tasks with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/projects/{id}/analytics/data-quality/agreement-analysis/over-time (the `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve` operationId).
+func (c *ClientWithResponses) ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveWithResponse(ctx context.Context, id int, params *ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParams, reqEditors ...RequestEditorFn) (*ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse, error) {
+	rsp, err := c.ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse(rsp)
+}
+
 // ApiProjectsAnnotationHistoryListWithResponse ✨ List annotation history items for project
 //
 // <Card href="https://humansignal.com/goenterprise">
@@ -19951,64 +20015,4 @@ func (c *ClientWithResponses) ApiStoragesExportRedisPartialUpdateWithFormdataBod
 		return nil, err
 	}
 	return ParseApiStoragesExportRedisPartialUpdateResponse(rsp)
-}
-
-// ApiStoragesExportRedisSyncCreateWithResponse Sync export storage
-//
-// Sync tasks from a Redis export storage connection.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/redis/{id}/sync (the `ApiStoragesExportRedisSyncCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisSyncCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisSyncCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisSyncCreate(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisSyncCreateResponse(rsp)
-}
-
-// ApiStoragesExportS3ListWithResponse Get all export storage
-//
-// Get a list of all S3 export storage connections.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/storages/export/s3 (the `ApiStoragesExportS3List` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3ListWithResponse(ctx context.Context, params *ApiStoragesExportS3ListParams, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3ListResponse, error) {
-	rsp, err := c.ApiStoragesExportS3List(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3ListResponse(rsp)
-}
-
-// ApiStoragesExportS3CreateWithBodyWithResponse Create export storage
-//
-// Create a new S3 export storage connection to store annotations.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/s3 (the `ApiStoragesExportS3Create` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3CreateResponse, error) {
-	rsp, err := c.ApiStoragesExportS3CreateWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3CreateResponse(rsp)
-}
-
-// ApiStoragesExportS3CreateWithResponse Create export storage
-//
-// Create a new S3 export storage connection to store annotations.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/s3 (the `ApiStoragesExportS3Create` operationId).
-func (c *ClientWithResponses) ApiStoragesExportS3CreateWithResponse(ctx context.Context, body ApiStoragesExportS3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3CreateResponse, error) {
-	rsp, err := c.ApiStoragesExportS3Create(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportS3CreateResponse(rsp)
 }

@@ -2,6 +2,14 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.14.1, 2026-12-16
+
+- Added the endpoint `GET /api/projects/{id}/analytics/data-quality/agreement-analysis/over-time/`. `Client` has `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve`, and `ClientWithResponses` has `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveWithResponse`. The package also adds `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse`, `NewApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveRequest` and `ParseApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse`.
+- Added `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParams` and the enum `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParamsGranularity`. Its values are `Hourly`, `Daily`, `Weekly`, `Monthly` and `Yearly`, and it has a `Valid` method.
+- Added the models `DataQualityAgreementOverTime`, `DataQualityAgreementOverTimeDimension` and `DataQualityAgreementOverTimeSeries`, and the enum `GranularityEnum` with the values `GranularityEnumHourly`, `GranularityEnumDaily`, `GranularityEnumWeekly`, `GranularityEnumMonthly` and `GranularityEnumYearly`.
+- Added the matching methods to `ClientInterface` and `ClientWithResponsesInterface`. Code that calls the clients is unaffected, but a custom type that implements either interface must add them.
+- Several generated types and methods moved between generated files. Their names and signatures are unchanged.
+
 ## v0.14.0, 2026-12-16
 
 - Changed the type of `Annotation.LockedAnswers` from `interface{}` to `*[]map[string]interface{}`. Code that reads or sets the field must change.

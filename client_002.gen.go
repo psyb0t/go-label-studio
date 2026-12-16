@@ -15,6 +15,120 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiProjectsMembersBulkCreateMultipartRequestBody defines body for ApiProjectsMembersBulkCreate for multipart/form-data ContentType.
+type ApiProjectsMembersBulkCreateMultipartRequestBody = ProjectMemberBulkAssignRequest
+
+// ApiProjectsMetricparamCreateJSONRequestBody defines body for ApiProjectsMetricparamCreate for application/json ContentType.
+type ApiProjectsMetricparamCreateJSONRequestBody = MetricParamUpdateRequest
+
+// ApiProjectsMetricparamCreateFormdataRequestBody defines body for ApiProjectsMetricparamCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsMetricparamCreateFormdataRequestBody = MetricParamUpdateRequest
+
+// ApiProjectsMetricparamCreateMultipartRequestBody defines body for ApiProjectsMetricparamCreate for multipart/form-data ContentType.
+type ApiProjectsMetricparamCreateMultipartRequestBody = MetricParamUpdateRequest
+
+// ApiProjectsProjectExtraParamsCreateJSONRequestBody defines body for ApiProjectsProjectExtraParamsCreate for application/json ContentType.
+type ApiProjectsProjectExtraParamsCreateJSONRequestBody = LseProjectParamsRequest
+
+// ApiProjectsProjectExtraParamsCreateFormdataRequestBody defines body for ApiProjectsProjectExtraParamsCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsProjectExtraParamsCreateFormdataRequestBody = LseProjectParamsRequest
+
+// ApiProjectsProjectExtraParamsCreateMultipartRequestBody defines body for ApiProjectsProjectExtraParamsCreate for multipart/form-data ContentType.
+type ApiProjectsProjectExtraParamsCreateMultipartRequestBody = LseProjectParamsRequest
+
+// ApiProjectsReviewRoutingRulesBulkCreateJSONRequestBody defines body for ApiProjectsReviewRoutingRulesBulkCreate for application/json ContentType.
+type ApiProjectsReviewRoutingRulesBulkCreateJSONRequestBody = ReviewRoutingRulesReplaceRequest
+
+// ApiProjectsReviewRoutingRulesBulkCreateFormdataRequestBody defines body for ApiProjectsReviewRoutingRulesBulkCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsReviewRoutingRulesBulkCreateFormdataRequestBody = ReviewRoutingRulesReplaceRequest
+
+// ApiProjectsReviewRoutingRulesBulkCreateMultipartRequestBody defines body for ApiProjectsReviewRoutingRulesBulkCreate for multipart/form-data ContentType.
+type ApiProjectsReviewRoutingRulesBulkCreateMultipartRequestBody = ReviewRoutingRulesReplaceRequest
+
+// ApiProjectsTasksAssigneesBulkCreateJSONRequestBody defines body for ApiProjectsTasksAssigneesBulkCreate for application/json ContentType.
+type ApiProjectsTasksAssigneesBulkCreateJSONRequestBody = BulkTaskAssigneesRequestRequest
+
+// ApiProjectsTasksAssigneesBulkCreateFormdataRequestBody defines body for ApiProjectsTasksAssigneesBulkCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsTasksAssigneesBulkCreateFormdataRequestBody = BulkTaskAssigneesRequestRequest
+
+// ApiProjectsTasksAssigneesBulkCreateMultipartRequestBody defines body for ApiProjectsTasksAssigneesBulkCreate for multipart/form-data ContentType.
+type ApiProjectsTasksAssigneesBulkCreateMultipartRequestBody = BulkTaskAssigneesRequestRequest
+
+// ApiProjectsTasksDataColumnCreateJSONRequestBody defines body for ApiProjectsTasksDataColumnCreate for application/json ContentType.
+type ApiProjectsTasksDataColumnCreateJSONRequestBody = TaskDataColumnRequest
+
+// ApiProjectsTasksAssigneesPartialUpdateJSONRequestBody defines body for ApiProjectsTasksAssigneesPartialUpdate for application/json ContentType.
+type ApiProjectsTasksAssigneesPartialUpdateJSONRequestBody = PatchedTaskAssigneesMutationRequest
+
+// ApiProjectsTasksAssigneesPartialUpdateFormdataRequestBody defines body for ApiProjectsTasksAssigneesPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsTasksAssigneesPartialUpdateFormdataRequestBody = PatchedTaskAssigneesMutationRequest
+
+// ApiProjectsTasksAssigneesPartialUpdateMultipartRequestBody defines body for ApiProjectsTasksAssigneesPartialUpdate for multipart/form-data ContentType.
+type ApiProjectsTasksAssigneesPartialUpdateMultipartRequestBody = PatchedTaskAssigneesMutationRequest
+
+// ApiProjectsTasksAssigneesCreateJSONRequestBody defines body for ApiProjectsTasksAssigneesCreate for application/json ContentType.
+type ApiProjectsTasksAssigneesCreateJSONRequestBody = TaskAssigneesMutationRequest
+
+// ApiProjectsTasksAssigneesCreateFormdataRequestBody defines body for ApiProjectsTasksAssigneesCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsTasksAssigneesCreateFormdataRequestBody = TaskAssigneesMutationRequest
+
+// ApiProjectsTasksAssigneesCreateMultipartRequestBody defines body for ApiProjectsTasksAssigneesCreate for multipart/form-data ContentType.
+type ApiProjectsTasksAssigneesCreateMultipartRequestBody = TaskAssigneesMutationRequest
+
+// ApiProjectsValidateLabelConfigJSONRequestBody defines body for ApiProjectsValidateLabelConfig for application/json ContentType.
+type ApiProjectsValidateLabelConfigJSONRequestBody = ProjectLabelConfigRequest
+
+// ApiProjectsValidateLabelConfigFormdataRequestBody defines body for ApiProjectsValidateLabelConfig for application/x-www-form-urlencoded ContentType.
+type ApiProjectsValidateLabelConfigFormdataRequestBody = ProjectLabelConfigRequest
+
+// ApiProjectsValidateLabelConfigMultipartRequestBody defines body for ApiProjectsValidateLabelConfig for multipart/form-data ContentType.
+type ApiProjectsValidateLabelConfigMultipartRequestBody = ProjectLabelConfigRequest
+
+// ApiProjectsDimensionsCreateJSONRequestBody defines body for ApiProjectsDimensionsCreate for application/json ContentType.
+type ApiProjectsDimensionsCreateJSONRequestBody = DimensionCreateRequest
+
+// ApiProjectsDimensionsCreateFormdataRequestBody defines body for ApiProjectsDimensionsCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsDimensionsCreateFormdataRequestBody = DimensionCreateRequest
+
+// ApiProjectsDimensionsCreateMultipartRequestBody defines body for ApiProjectsDimensionsCreate for multipart/form-data ContentType.
+type ApiProjectsDimensionsCreateMultipartRequestBody = DimensionCreateRequest
+
+// ApiProjectsDimensionsPartialUpdateJSONRequestBody defines body for ApiProjectsDimensionsPartialUpdate for application/json ContentType.
+type ApiProjectsDimensionsPartialUpdateJSONRequestBody = PatchedDimensionRequest
+
+// ApiProjectsDimensionsPartialUpdateFormdataRequestBody defines body for ApiProjectsDimensionsPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsDimensionsPartialUpdateFormdataRequestBody = PatchedDimensionRequest
+
+// ApiProjectsDimensionsPartialUpdateMultipartRequestBody defines body for ApiProjectsDimensionsPartialUpdate for multipart/form-data ContentType.
+type ApiProjectsDimensionsPartialUpdateMultipartRequestBody = PatchedDimensionRequest
+
+// ApiProjectsDimensionsUpdateJSONRequestBody defines body for ApiProjectsDimensionsUpdate for application/json ContentType.
+type ApiProjectsDimensionsUpdateJSONRequestBody = DimensionRequest
+
+// ApiProjectsDimensionsUpdateFormdataRequestBody defines body for ApiProjectsDimensionsUpdate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsDimensionsUpdateFormdataRequestBody = DimensionRequest
+
+// ApiProjectsDimensionsUpdateMultipartRequestBody defines body for ApiProjectsDimensionsUpdate for multipart/form-data ContentType.
+type ApiProjectsDimensionsUpdateMultipartRequestBody = DimensionRequest
+
+// ApiProjectsLearningAssignmentsCreateJSONRequestBody defines body for ApiProjectsLearningAssignmentsCreate for application/json ContentType.
+type ApiProjectsLearningAssignmentsCreateJSONRequestBody = ProjectLearningAssignmentCreateRequest
+
+// ApiProjectsLearningAssignmentsCreateFormdataRequestBody defines body for ApiProjectsLearningAssignmentsCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsLearningAssignmentsCreateFormdataRequestBody = ProjectLearningAssignmentCreateRequest
+
+// ApiProjectsLearningAssignmentsCreateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsCreate for multipart/form-data ContentType.
+type ApiProjectsLearningAssignmentsCreateMultipartRequestBody = ProjectLearningAssignmentCreateRequest
+
+// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateJSONRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for application/json ContentType.
+type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateJSONRequestBody = PatchedProjectCoursesEnabledRequest
+
+// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateFormdataRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateFormdataRequestBody = PatchedProjectCoursesEnabledRequest
+
+// ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBody defines body for ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdate for multipart/form-data ContentType.
+type ApiProjectsLearningAssignmentsCoursesEnabledPartialUpdateMultipartRequestBody = PatchedProjectCoursesEnabledRequest
+
 // ApiProjectsLearningAssignmentsReorderPartialUpdateJSONRequestBody defines body for ApiProjectsLearningAssignmentsReorderPartialUpdate for application/json ContentType.
 type ApiProjectsLearningAssignmentsReorderPartialUpdateJSONRequestBody = PatchedProjectLearningAssignmentRequest
 
@@ -8265,6 +8379,19 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/projects/{id}/analytics/data-quality/agreement-analysis/distribution (the `ApiProjectsAnalyticsDataQualityAgreementAnalysisDistributionRetrieve` operationId).
 	ApiProjectsAnalyticsDataQualityAgreementAnalysisDistributionRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve ✨ Data quality: agreement over time
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Returns bucketed overall and per-dimension agreement time series across tasks with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
+	//
+	// Corresponds with GET /api/projects/{id}/analytics/data-quality/agreement-analysis/over-time (the `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve` operationId).
+	ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve(ctx context.Context, id int, params *ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ApiProjectsAnnotationHistoryList ✨ List annotation history items for project
 	//
@@ -19891,137 +20018,6 @@ func (c *Client) ApiLabelLinksPartialUpdate(ctx context.Context, id int, body Ap
 // Corresponds with PATCH /api/label_links/{id}/ (the `ApiLabelLinksPartialUpdate` operationId).
 func (c *Client) ApiLabelLinksPartialUpdateWithFormdataBody(ctx context.Context, id int, body ApiLabelLinksPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiLabelLinksPartialUpdateRequestWithFormdataBody(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsList List labels
-//
-// List all custom labels added to your project separately from the labeling configuration.
-//
-// Corresponds with GET /api/labels/ (the `ApiLabelsList` operationId).
-func (c *Client) ApiLabelsList(ctx context.Context, params *ApiLabelsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsListRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsCreateWithBody Create labels
-//
-// Add labels to your project without updating the labeling configuration.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/labels/ (the `ApiLabelsCreate` operationId).
-func (c *Client) ApiLabelsCreateWithBody(ctx context.Context, params *ApiLabelsCreateParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsCreateRequestWithBody(c.Server, params, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsCreate Create labels
-//
-// Add labels to your project without updating the labeling configuration.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/labels/ (the `ApiLabelsCreate` operationId).
-func (c *Client) ApiLabelsCreate(ctx context.Context, params *ApiLabelsCreateParams, body ApiLabelsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsCreateRequest(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsCreateWithFormdataBody Create labels
-//
-// Add labels to your project without updating the labeling configuration.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Corresponds with POST /api/labels/ (the `ApiLabelsCreate` operationId).
-func (c *Client) ApiLabelsCreateWithFormdataBody(ctx context.Context, params *ApiLabelsCreateParams, body ApiLabelsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsCreateRequestWithFormdataBody(c.Server, params, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsBulkCreateWithBody Bulk update labels
-//
-//	If you want to update the labels in saved annotations, use this endpoint.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
-func (c *Client) ApiLabelsBulkCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsBulkCreateRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsBulkCreate Bulk update labels
-//
-//	If you want to update the labels in saved annotations, use this endpoint.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
-func (c *Client) ApiLabelsBulkCreate(ctx context.Context, body ApiLabelsBulkCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsBulkCreateRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelsBulkCreateWithFormdataBody Bulk update labels
-//
-//	If you want to update the labels in saved annotations, use this endpoint.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Corresponds with POST /api/labels/bulk (the `ApiLabelsBulkCreate` operationId).
-func (c *Client) ApiLabelsBulkCreateWithFormdataBody(ctx context.Context, body ApiLabelsBulkCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelsBulkCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
 		return nil, err
 	}

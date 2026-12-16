@@ -10003,6 +10003,47 @@ func (r ApiProjectsAnalyticsDataQualityAgreementAnalysisDistributionRetrieveResp
 	return ""
 }
 
+type ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *DataQualityAgreementOverTime
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse) GetJSON200() *DataQualityAgreementOverTime {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ApiProjectsAnnotationHistoryListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -19968,47 +20009,6 @@ func (r ApiStoragesGcsSaSyncCreateResponse) GetBody() []byte {
 
 // Status returns HTTPResponse.Status
 func (r ApiStoragesGcsSaSyncCreateResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ApiStoragesGcsSaSyncCreateResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ApiStoragesGcsSaSyncCreateResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ApiStoragesGcswifListResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]GCSWIFImportStorage
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ApiStoragesGcswifListResponse) GetJSON200() *[]GCSWIFImportStorage {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r ApiStoragesGcswifListResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ApiStoragesGcswifListResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}

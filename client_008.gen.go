@@ -13,6 +13,66 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiStoragesExportRedisSyncCreateWithResponse Sync export storage
+//
+// Sync tasks from a Redis export storage connection.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/redis/{id}/sync (the `ApiStoragesExportRedisSyncCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisSyncCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisSyncCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisSyncCreate(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisSyncCreateResponse(rsp)
+}
+
+// ApiStoragesExportS3ListWithResponse Get all export storage
+//
+// Get a list of all S3 export storage connections.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/storages/export/s3 (the `ApiStoragesExportS3List` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3ListWithResponse(ctx context.Context, params *ApiStoragesExportS3ListParams, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3ListResponse, error) {
+	rsp, err := c.ApiStoragesExportS3List(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3ListResponse(rsp)
+}
+
+// ApiStoragesExportS3CreateWithBodyWithResponse Create export storage
+//
+// Create a new S3 export storage connection to store annotations.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/s3 (the `ApiStoragesExportS3Create` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3CreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3CreateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3CreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3CreateResponse(rsp)
+}
+
+// ApiStoragesExportS3CreateWithResponse Create export storage
+//
+// Create a new S3 export storage connection to store annotations.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/s3 (the `ApiStoragesExportS3Create` operationId).
+func (c *ClientWithResponses) ApiStoragesExportS3CreateWithResponse(ctx context.Context, body ApiStoragesExportS3CreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportS3CreateResponse, error) {
+	rsp, err := c.ApiStoragesExportS3Create(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportS3CreateResponse(rsp)
+}
+
 // ApiStoragesExportS3CreateWithFormdataBodyWithResponse Create export storage
 //
 // Create a new S3 export storage connection to store annotations.
@@ -10077,6 +10137,32 @@ func ParseApiProjectsAnalyticsDataQualityAgreementAnalysisDistributionRetrieveRe
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest DataQualityAgreementDistribution
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse parses an HTTP response from a ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveWithResponse call
+func ParseApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse(rsp *http.Response) (*ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DataQualityAgreementOverTime
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
