@@ -15,6 +15,78 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiProjectsDuplicateCreateMultipartRequestBody defines body for ApiProjectsDuplicateCreate for multipart/form-data ContentType.
+type ApiProjectsDuplicateCreateMultipartRequestBody = ProjectDuplicateRequest
+
+// ApiProjectsExportsCreateJSONRequestBody defines body for ApiProjectsExportsCreate for application/json ContentType.
+type ApiProjectsExportsCreateJSONRequestBody = LseExportCreateRequest
+
+// ApiProjectsExportsCreateFormdataRequestBody defines body for ApiProjectsExportsCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsExportsCreateFormdataRequestBody = LseExportCreateRequest
+
+// ApiProjectsExportsCreateMultipartRequestBody defines body for ApiProjectsExportsCreate for multipart/form-data ContentType.
+type ApiProjectsExportsCreateMultipartRequestBody = LseExportCreateRequest
+
+// ApiProjectsExportsConvertCreateJSONRequestBody defines body for ApiProjectsExportsConvertCreate for application/json ContentType.
+type ApiProjectsExportsConvertCreateJSONRequestBody = ExportConvertRequest
+
+// ApiProjectsExportsConvertCreateFormdataRequestBody defines body for ApiProjectsExportsConvertCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsExportsConvertCreateFormdataRequestBody = ExportConvertRequest
+
+// ApiProjectsExportsConvertCreateMultipartRequestBody defines body for ApiProjectsExportsConvertCreate for multipart/form-data ContentType.
+type ApiProjectsExportsConvertCreateMultipartRequestBody = ExportConvertRequest
+
+// ApiProjectsGcpCustomFunctionCreateJSONRequestBody defines body for ApiProjectsGcpCustomFunctionCreate for application/json ContentType.
+type ApiProjectsGcpCustomFunctionCreateJSONRequestBody = GCPCustomFunctionUpdateRequest
+
+// ApiProjectsGcpCustomFunctionCreateFormdataRequestBody defines body for ApiProjectsGcpCustomFunctionCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsGcpCustomFunctionCreateFormdataRequestBody = GCPCustomFunctionUpdateRequest
+
+// ApiProjectsGcpCustomFunctionCreateMultipartRequestBody defines body for ApiProjectsGcpCustomFunctionCreate for multipart/form-data ContentType.
+type ApiProjectsGcpCustomFunctionCreateMultipartRequestBody = GCPCustomFunctionUpdateRequest
+
+// ApiProjectsImportCreateJSONRequestBody defines body for ApiProjectsImportCreate for application/json ContentType.
+type ApiProjectsImportCreateJSONRequestBody = ApiProjectsImportCreateJSONBody
+
+// ApiProjectsImportCreateFormdataRequestBody defines body for ApiProjectsImportCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsImportCreateFormdataRequestBody = ApiProjectsImportCreateFormdataBody
+
+// ApiProjectsImportCreateMultipartRequestBody defines body for ApiProjectsImportCreate for multipart/form-data ContentType.
+type ApiProjectsImportCreateMultipartRequestBody = ApiProjectsImportCreateMultipartBody
+
+// ApiProjectsImportPredictionsCreateJSONRequestBody defines body for ApiProjectsImportPredictionsCreate for application/json ContentType.
+type ApiProjectsImportPredictionsCreateJSONRequestBody = ApiProjectsImportPredictionsCreateJSONBody
+
+// ApiProjectsImportPredictionsCreateFormdataRequestBody defines body for ApiProjectsImportPredictionsCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsImportPredictionsCreateFormdataRequestBody = ApiProjectsImportPredictionsCreateFormdataBody
+
+// ApiProjectsImportPredictionsCreateMultipartRequestBody defines body for ApiProjectsImportPredictionsCreate for multipart/form-data ContentType.
+type ApiProjectsImportPredictionsCreateMultipartRequestBody = ApiProjectsImportPredictionsCreateMultipartBody
+
+// ApiProjectsInterfaceCompatibilityCreateJSONRequestBody defines body for ApiProjectsInterfaceCompatibilityCreate for application/json ContentType.
+type ApiProjectsInterfaceCompatibilityCreateJSONRequestBody = InterfaceCompatibilityRequestRequest
+
+// ApiProjectsInterfaceCompatibilityCreateFormdataRequestBody defines body for ApiProjectsInterfaceCompatibilityCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsInterfaceCompatibilityCreateFormdataRequestBody = InterfaceCompatibilityRequestRequest
+
+// ApiProjectsInterfaceCompatibilityCreateMultipartRequestBody defines body for ApiProjectsInterfaceCompatibilityCreate for multipart/form-data ContentType.
+type ApiProjectsInterfaceCompatibilityCreateMultipartRequestBody = InterfaceCompatibilityRequestRequest
+
+// ApiProjectsMembersCreateJSONRequestBody defines body for ApiProjectsMembersCreate for application/json ContentType.
+type ApiProjectsMembersCreateJSONRequestBody = ProjectMemberRequest
+
+// ApiProjectsMembersCreateFormdataRequestBody defines body for ApiProjectsMembersCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsMembersCreateFormdataRequestBody = ProjectMemberRequest
+
+// ApiProjectsMembersCreateMultipartRequestBody defines body for ApiProjectsMembersCreate for multipart/form-data ContentType.
+type ApiProjectsMembersCreateMultipartRequestBody = ProjectMemberRequest
+
+// ApiProjectsMembersBulkCreateJSONRequestBody defines body for ApiProjectsMembersBulkCreate for application/json ContentType.
+type ApiProjectsMembersBulkCreateJSONRequestBody = ProjectMemberBulkAssignRequest
+
+// ApiProjectsMembersBulkCreateFormdataRequestBody defines body for ApiProjectsMembersBulkCreate for application/x-www-form-urlencoded ContentType.
+type ApiProjectsMembersBulkCreateFormdataRequestBody = ProjectMemberBulkAssignRequest
+
 // ApiProjectsMembersBulkCreateMultipartRequestBody defines body for ApiProjectsMembersBulkCreate for multipart/form-data ContentType.
 type ApiProjectsMembersBulkCreateMultipartRequestBody = ProjectMemberBulkAssignRequest
 
@@ -7780,6 +7852,84 @@ type ClientInterface interface {
 	// Corresponds with GET /api/organizations/{id}/seat-report (the `ApiOrganizationsSeatReportList` operationId).
 	ApiOrganizationsSeatReportList(ctx context.Context, id int, params *ApiOrganizationsSeatReportListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ApiOrganizationsServiceAccountsCreateWithBody ✨ Create service account
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+	//
+	// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+	//
+	// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+	//
+	// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+	ApiOrganizationsServiceAccountsCreateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiOrganizationsServiceAccountsCreate ✨ Create service account
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+	//
+	// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+	//
+	// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+	//
+	// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+	ApiOrganizationsServiceAccountsCreate(ctx context.Context, id int, body ApiOrganizationsServiceAccountsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiOrganizationsServiceAccountsCreateWithFormdataBody ✨ Create service account
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+	//
+	// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+	//
+	// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+	//
+	// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+	//
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+	ApiOrganizationsServiceAccountsCreateWithFormdataBody(ctx context.Context, id int, body ApiOrganizationsServiceAccountsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ApiOrganizationsServiceAccountsTokenResetCreate ✨ Reset service account token
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Revoke every token of a service account and issue a new one. Requires the Owner or Administrator role. A service account cannot reset service account tokens, its own included: to rotate its own token, a service account uses `/api/token/rotate/`. An access token issued before the reset can keep working until it expires, a few minutes at most.
+	//
+	// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+	//
+	// Corresponds with POST /api/organizations/{id}/service-accounts/{user_pk}/token/reset/ (the `ApiOrganizationsServiceAccountsTokenResetCreate` operationId).
+	ApiOrganizationsServiceAccountsTokenResetCreate(ctx context.Context, id int, userPk int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ApiOrganizationsSetDefaultRolePartialUpdateWithBody ✨ Update default role
 	//
 	// <Card href="https://humansignal.com/goenterprise">
@@ -8388,7 +8538,7 @@ type ClientInterface interface {
 	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
 	//         </p>
 	//     </Card>
-	// Returns bucketed overall and per-dimension agreement time series across tasks with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
+	// Returns bucketed overall and per-dimension agreement time series across completed tasks (is_labeled=True, having met their overlap requirement) with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
 	//
 	// Corresponds with GET /api/projects/{id}/analytics/data-quality/agreement-analysis/over-time (the `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve` operationId).
 	ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve(ctx context.Context, id int, params *ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -19866,158 +20016,6 @@ func (c *Client) ApiJwtSettingsCreateWithFormdataBody(ctx context.Context, body 
 // Corresponds with GET /api/label_links/ (the `ApiLabelLinksList` operationId).
 func (c *Client) ApiLabelLinksList(ctx context.Context, params *ApiLabelLinksListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewApiLabelLinksListRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelLinksCreateWithBody Create label links
-//
-// Create label links to link new custom labels to your project labeling configuration.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/label_links/ (the `ApiLabelLinksCreate` operationId).
-func (c *Client) ApiLabelLinksCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelLinksCreateRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelLinksCreate Create label links
-//
-// Create label links to link new custom labels to your project labeling configuration.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/label_links/ (the `ApiLabelLinksCreate` operationId).
-func (c *Client) ApiLabelLinksCreate(ctx context.Context, body ApiLabelLinksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelLinksCreateRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelLinksCreateWithFormdataBody Create label links
-//
-// Create label links to link new custom labels to your project labeling configuration.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Corresponds with POST /api/label_links/ (the `ApiLabelLinksCreate` operationId).
-func (c *Client) ApiLabelLinksCreateWithFormdataBody(ctx context.Context, body ApiLabelLinksCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelLinksCreateRequestWithFormdataBody(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelLinksDestroy Remove label link
-//
-//	Remove a label link that links custom labels to your project labeling configuration. If you remove a label link,
-//	the label stops being available for the project it was linked to. You can add a new label link at any time.
-//
-// Corresponds with DELETE /api/label_links/{id}/ (the `ApiLabelLinksDestroy` operationId).
-func (c *Client) ApiLabelLinksDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelLinksDestroyRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelLinksRetrieve Get label link
-//
-// Get label links for a specific project configuration.
-//
-// Corresponds with GET /api/label_links/{id}/ (the `ApiLabelLinksRetrieve` operationId).
-func (c *Client) ApiLabelLinksRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelLinksRetrieveRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelLinksPartialUpdateWithBody Update label link
-//
-//	Update a label link that links custom labels to a project labeling configuration, for example if the fromName,
-//	toName, or name parameters for a tag in the labeling configuration change.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PATCH /api/label_links/{id}/ (the `ApiLabelLinksPartialUpdate` operationId).
-func (c *Client) ApiLabelLinksPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelLinksPartialUpdateRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelLinksPartialUpdate Update label link
-//
-//	Update a label link that links custom labels to a project labeling configuration, for example if the fromName,
-//	toName, or name parameters for a tag in the labeling configuration change.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PATCH /api/label_links/{id}/ (the `ApiLabelLinksPartialUpdate` operationId).
-func (c *Client) ApiLabelLinksPartialUpdate(ctx context.Context, id int, body ApiLabelLinksPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelLinksPartialUpdateRequest(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ApiLabelLinksPartialUpdateWithFormdataBody Update label link
-//
-//	Update a label link that links custom labels to a project labeling configuration, for example if the fromName,
-//	toName, or name parameters for a tag in the labeling configuration change.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Corresponds with PATCH /api/label_links/{id}/ (the `ApiLabelLinksPartialUpdate` operationId).
-func (c *Client) ApiLabelLinksPartialUpdateWithFormdataBody(ctx context.Context, id int, body ApiLabelLinksPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewApiLabelLinksPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}

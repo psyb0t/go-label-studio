@@ -13,6 +13,201 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// ApiStoragesExportLocalfilesSyncCreateWithResponse Sync export storage
+//
+// Sync tasks from a local file export storage connection.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/localfiles/{id}/sync (the `ApiStoragesExportLocalfilesSyncCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportLocalfilesSyncCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportLocalfilesSyncCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportLocalfilesSyncCreate(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportLocalfilesSyncCreateResponse(rsp)
+}
+
+// ApiStoragesExportRedisListWithResponse Get all export storage
+//
+// Get a list of all Redis export storage connections.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/storages/export/redis (the `ApiStoragesExportRedisList` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisListWithResponse(ctx context.Context, params *ApiStoragesExportRedisListParams, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisListResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisListResponse(rsp)
+}
+
+// ApiStoragesExportRedisCreateWithBodyWithResponse Create export storage
+//
+// Create a new Redis export storage connection to store annotations.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/redis (the `ApiStoragesExportRedisCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisCreateResponse(rsp)
+}
+
+// ApiStoragesExportRedisCreateWithResponse Create export storage
+//
+// Create a new Redis export storage connection to store annotations.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/redis (the `ApiStoragesExportRedisCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisCreateWithResponse(ctx context.Context, body ApiStoragesExportRedisCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisCreateResponse(rsp)
+}
+
+// ApiStoragesExportRedisCreateWithFormdataBodyWithResponse Create export storage
+//
+// Create a new Redis export storage connection to store annotations.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/redis (the `ApiStoragesExportRedisCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisCreateWithFormdataBodyWithResponse(ctx context.Context, body ApiStoragesExportRedisCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisCreateWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisCreateResponse(rsp)
+}
+
+// ApiStoragesExportRedisValidateCreateWithBodyWithResponse Validate export storage
+//
+// Validate a specific Redis export storage connection.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/redis/validate (the `ApiStoragesExportRedisValidateCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisValidateCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisValidateCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisValidateCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisValidateCreateResponse(rsp)
+}
+
+// ApiStoragesExportRedisValidateCreateWithResponse Validate export storage
+//
+// Validate a specific Redis export storage connection.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/redis/validate (the `ApiStoragesExportRedisValidateCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisValidateCreateWithResponse(ctx context.Context, body ApiStoragesExportRedisValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisValidateCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisValidateCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisValidateCreateResponse(rsp)
+}
+
+// ApiStoragesExportRedisValidateCreateWithFormdataBodyWithResponse Validate export storage
+//
+// Validate a specific Redis export storage connection.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/storages/export/redis/validate (the `ApiStoragesExportRedisValidateCreate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisValidateCreateWithFormdataBodyWithResponse(ctx context.Context, body ApiStoragesExportRedisValidateCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisValidateCreateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisValidateCreateWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisValidateCreateResponse(rsp)
+}
+
+// ApiStoragesExportRedisDestroyWithResponse Delete export storage
+//
+// Delete a specific Redis export storage connection.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/storages/export/redis/{id} (the `ApiStoragesExportRedisDestroy` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisDestroyResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisDestroy(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisDestroyResponse(rsp)
+}
+
+// ApiStoragesExportRedisRetrieveWithResponse Get export storage
+//
+// Get a specific Redis export storage connection.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/storages/export/redis/{id} (the `ApiStoragesExportRedisRetrieve` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisRetrieveResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisRetrieve(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisRetrieveResponse(rsp)
+}
+
+// ApiStoragesExportRedisPartialUpdateWithBodyWithResponse Update export storage
+//
+// Update a specific Redis export storage connection.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/storages/export/redis/{id} (the `ApiStoragesExportRedisPartialUpdate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisPartialUpdateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisPartialUpdateResponse(rsp)
+}
+
+// ApiStoragesExportRedisPartialUpdateWithResponse Update export storage
+//
+// Update a specific Redis export storage connection.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/storages/export/redis/{id} (the `ApiStoragesExportRedisPartialUpdate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisPartialUpdateWithResponse(ctx context.Context, id int, body ApiStoragesExportRedisPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisPartialUpdateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisPartialUpdate(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisPartialUpdateResponse(rsp)
+}
+
+// ApiStoragesExportRedisPartialUpdateWithFormdataBodyWithResponse Update export storage
+//
+// Update a specific Redis export storage connection.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/storages/export/redis/{id} (the `ApiStoragesExportRedisPartialUpdate` operationId).
+func (c *ClientWithResponses) ApiStoragesExportRedisPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body ApiStoragesExportRedisPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisPartialUpdateResponse, error) {
+	rsp, err := c.ApiStoragesExportRedisPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiStoragesExportRedisPartialUpdateResponse(rsp)
+}
+
 // ApiStoragesExportRedisSyncCreateWithResponse Sync export storage
 //
 // Sync tasks from a Redis export storage connection.
@@ -9489,6 +9684,73 @@ func ParseApiOrganizationsSeatReportListResponse(rsp *http.Response) (*ApiOrgani
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseApiOrganizationsServiceAccountsCreateResponse parses an HTTP response from a ApiOrganizationsServiceAccountsCreateWithResponse call
+func ParseApiOrganizationsServiceAccountsCreateResponse(rsp *http.Response) (*ApiOrganizationsServiceAccountsCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiOrganizationsServiceAccountsCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest ServiceAccountCreated
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseApiOrganizationsServiceAccountsTokenResetCreateResponse parses an HTTP response from a ApiOrganizationsServiceAccountsTokenResetCreateWithResponse call
+func ParseApiOrganizationsServiceAccountsTokenResetCreateResponse(rsp *http.Response) (*ApiOrganizationsServiceAccountsTokenResetCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ApiOrganizationsServiceAccountsTokenResetCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ServiceAccountTokenReset
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
 
 	}
 

@@ -10,30 +10,6 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
-// Defines values for ActingRoleStartRoleEnum.
-const (
-	ActingRoleStartRoleEnumAD ActingRoleStartRoleEnum = "AD"
-	ActingRoleStartRoleEnumAN ActingRoleStartRoleEnum = "AN"
-	ActingRoleStartRoleEnumMA ActingRoleStartRoleEnum = "MA"
-	ActingRoleStartRoleEnumRE ActingRoleStartRoleEnum = "RE"
-)
-
-// Valid indicates whether the value is a known member of the ActingRoleStartRoleEnum enum.
-func (e ActingRoleStartRoleEnum) Valid() bool {
-	switch e {
-	case ActingRoleStartRoleEnumAD:
-		return true
-	case ActingRoleStartRoleEnumAN:
-		return true
-	case ActingRoleStartRoleEnumMA:
-		return true
-	case ActingRoleStartRoleEnumRE:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ActionsEnum.
 const (
 	ActionsEnumANNOTATIONCREATED  ActionsEnum = "ANNOTATION_CREATED"
@@ -1870,6 +1846,30 @@ func (e SegmentationEnum) Valid() bool {
 	}
 }
 
+// Defines values for ServiceAccountRoleEnum.
+const (
+	ServiceAccountRoleEnumAD ServiceAccountRoleEnum = "AD"
+	ServiceAccountRoleEnumAN ServiceAccountRoleEnum = "AN"
+	ServiceAccountRoleEnumMA ServiceAccountRoleEnum = "MA"
+	ServiceAccountRoleEnumRE ServiceAccountRoleEnum = "RE"
+)
+
+// Valid indicates whether the value is a known member of the ServiceAccountRoleEnum enum.
+func (e ServiceAccountRoleEnum) Valid() bool {
+	switch e {
+	case ServiceAccountRoleEnumAD:
+		return true
+	case ServiceAccountRoleEnumAN:
+		return true
+	case ServiceAccountRoleEnumMA:
+		return true
+	case ServiceAccountRoleEnumRE:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for SkillNameEnum.
 const (
 	SkillNameEnumNamedEntityRecognition SkillNameEnum = "NamedEntityRecognition"
@@ -2661,14 +2661,8 @@ type ActingRoleStartRequest struct {
 	// * `MA` - Manager
 	// * `RE` - Reviewer
 	// * `AN` - Annotator
-	Role ActingRoleStartRoleEnum `json:"role"`
+	Role ServiceAccountRoleEnum `json:"role"`
 }
-
-// ActingRoleStartRoleEnum * `AD` - Administrator
-// * `MA` - Manager
-// * `RE` - Reviewer
-// * `AN` - Annotator
-type ActingRoleStartRoleEnum string
 
 // ActionsEnum * `PROJECT_CREATED` - PROJECT_CREATED
 // * `PROJECT_UPDATED` - PROJECT_UPDATED
@@ -4932,6 +4926,26 @@ type CreateProjectFromTemplateRequestRequest struct {
 
 	// WorkspaceId A unique integer value identifying the workspace in which to create the project.
 	WorkspaceId *int `json:"workspace_id,omitempty"`
+}
+
+// CreateServiceAccountRequest defines model for CreateServiceAccountRequest.
+type CreateServiceAccountRequest struct {
+	// Name Display name for the service account
+	Name string `json:"name"`
+
+	// ProjectIds Project IDs to grant access to
+	ProjectIds *[]int `json:"project_ids,omitempty"`
+
+	// Role Organization role
+	//
+	// * `AD` - Administrator
+	// * `MA` - Manager
+	// * `RE` - Reviewer
+	// * `AN` - Annotator
+	Role ServiceAccountRoleEnum `json:"role"`
+
+	// WorkspaceIds Workspace IDs to grant access to
+	WorkspaceIds *[]int `json:"workspace_ids,omitempty"`
 }
 
 // CustomFunctionCodeRequestRequest defines model for CustomFunctionCodeRequestRequest.
@@ -15678,6 +15692,55 @@ type SerializationOptionsRequest struct {
 	Predictions *SerializationOptionRequest `json:"predictions,omitempty"`
 }
 
+// ServiceAccountCreated A newly created service account and its tokens.
+type ServiceAccountCreated struct {
+	// AccessToken Short-lived access token to send as `Authorization: Bearer <access_token>`
+	AccessToken *string `json:"access_token,omitempty"`
+
+	// AccessTokenExpiresAt When the access token expires (ISO 8601)
+	AccessTokenExpiresAt *time.Time `json:"access_token_expires_at,omitempty"`
+
+	// Email Generated placeholder address; it does not receive email
+	Email openapi_types.Email `json:"email"`
+
+	// ExpiresAt When the personal access token expires (ISO 8601)
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Id User ID of the service account
+	Id   int    `json:"id"`
+	Name string `json:"name"`
+
+	// Role Organization role
+	Role *string `json:"role,omitempty"`
+
+	// Token Long-lived personal access token. Returned only in this response
+	Token *string `json:"token,omitempty"`
+
+	// UserType Always `service`
+	UserType *string `json:"user_type,omitempty"`
+}
+
+// ServiceAccountRoleEnum * `AD` - Administrator
+// * `MA` - Manager
+// * `RE` - Reviewer
+// * `AN` - Annotator
+type ServiceAccountRoleEnum string
+
+// ServiceAccountTokenReset The new tokens of a service account.
+type ServiceAccountTokenReset struct {
+	// AccessToken Short-lived access token to send as `Authorization: Bearer <access_token>`
+	AccessToken *string `json:"access_token,omitempty"`
+
+	// AccessTokenExpiresAt When the access token expires (ISO 8601)
+	AccessTokenExpiresAt *time.Time `json:"access_token_expires_at,omitempty"`
+
+	// ExpiresAt When the personal access token expires (ISO 8601)
+	ExpiresAt *time.Time `json:"expires_at,omitempty"`
+
+	// Token Long-lived personal access token. Returned only in this response
+	Token *string `json:"token,omitempty"`
+}
+
 // SessionTimeoutPolicy defines model for SessionTimeoutPolicy.
 type SessionTimeoutPolicy struct {
 	CreatedAt *time.Time `json:"created_at,omitempty"`
@@ -19798,6 +19861,15 @@ type ApiOrganizationsPermissionsUpdateFormdataRequestBody = OrganizationPermissi
 // ApiOrganizationsPermissionsUpdateMultipartRequestBody defines body for ApiOrganizationsPermissionsUpdate for multipart/form-data ContentType.
 type ApiOrganizationsPermissionsUpdateMultipartRequestBody = OrganizationPermissionRequest
 
+// ApiOrganizationsServiceAccountsCreateJSONRequestBody defines body for ApiOrganizationsServiceAccountsCreate for application/json ContentType.
+type ApiOrganizationsServiceAccountsCreateJSONRequestBody = CreateServiceAccountRequest
+
+// ApiOrganizationsServiceAccountsCreateFormdataRequestBody defines body for ApiOrganizationsServiceAccountsCreate for application/x-www-form-urlencoded ContentType.
+type ApiOrganizationsServiceAccountsCreateFormdataRequestBody = CreateServiceAccountRequest
+
+// ApiOrganizationsServiceAccountsCreateMultipartRequestBody defines body for ApiOrganizationsServiceAccountsCreate for multipart/form-data ContentType.
+type ApiOrganizationsServiceAccountsCreateMultipartRequestBody = CreateServiceAccountRequest
+
 // ApiOrganizationsSetDefaultRolePartialUpdateJSONRequestBody defines body for ApiOrganizationsSetDefaultRolePartialUpdate for application/json ContentType.
 type ApiOrganizationsSetDefaultRolePartialUpdateJSONRequestBody = PatchedDefaultRoleRequest
 
@@ -19938,75 +20010,3 @@ type ApiProjectsDuplicateCreateJSONRequestBody = ProjectDuplicateRequest
 
 // ApiProjectsDuplicateCreateFormdataRequestBody defines body for ApiProjectsDuplicateCreate for application/x-www-form-urlencoded ContentType.
 type ApiProjectsDuplicateCreateFormdataRequestBody = ProjectDuplicateRequest
-
-// ApiProjectsDuplicateCreateMultipartRequestBody defines body for ApiProjectsDuplicateCreate for multipart/form-data ContentType.
-type ApiProjectsDuplicateCreateMultipartRequestBody = ProjectDuplicateRequest
-
-// ApiProjectsExportsCreateJSONRequestBody defines body for ApiProjectsExportsCreate for application/json ContentType.
-type ApiProjectsExportsCreateJSONRequestBody = LseExportCreateRequest
-
-// ApiProjectsExportsCreateFormdataRequestBody defines body for ApiProjectsExportsCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsExportsCreateFormdataRequestBody = LseExportCreateRequest
-
-// ApiProjectsExportsCreateMultipartRequestBody defines body for ApiProjectsExportsCreate for multipart/form-data ContentType.
-type ApiProjectsExportsCreateMultipartRequestBody = LseExportCreateRequest
-
-// ApiProjectsExportsConvertCreateJSONRequestBody defines body for ApiProjectsExportsConvertCreate for application/json ContentType.
-type ApiProjectsExportsConvertCreateJSONRequestBody = ExportConvertRequest
-
-// ApiProjectsExportsConvertCreateFormdataRequestBody defines body for ApiProjectsExportsConvertCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsExportsConvertCreateFormdataRequestBody = ExportConvertRequest
-
-// ApiProjectsExportsConvertCreateMultipartRequestBody defines body for ApiProjectsExportsConvertCreate for multipart/form-data ContentType.
-type ApiProjectsExportsConvertCreateMultipartRequestBody = ExportConvertRequest
-
-// ApiProjectsGcpCustomFunctionCreateJSONRequestBody defines body for ApiProjectsGcpCustomFunctionCreate for application/json ContentType.
-type ApiProjectsGcpCustomFunctionCreateJSONRequestBody = GCPCustomFunctionUpdateRequest
-
-// ApiProjectsGcpCustomFunctionCreateFormdataRequestBody defines body for ApiProjectsGcpCustomFunctionCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsGcpCustomFunctionCreateFormdataRequestBody = GCPCustomFunctionUpdateRequest
-
-// ApiProjectsGcpCustomFunctionCreateMultipartRequestBody defines body for ApiProjectsGcpCustomFunctionCreate for multipart/form-data ContentType.
-type ApiProjectsGcpCustomFunctionCreateMultipartRequestBody = GCPCustomFunctionUpdateRequest
-
-// ApiProjectsImportCreateJSONRequestBody defines body for ApiProjectsImportCreate for application/json ContentType.
-type ApiProjectsImportCreateJSONRequestBody = ApiProjectsImportCreateJSONBody
-
-// ApiProjectsImportCreateFormdataRequestBody defines body for ApiProjectsImportCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsImportCreateFormdataRequestBody = ApiProjectsImportCreateFormdataBody
-
-// ApiProjectsImportCreateMultipartRequestBody defines body for ApiProjectsImportCreate for multipart/form-data ContentType.
-type ApiProjectsImportCreateMultipartRequestBody = ApiProjectsImportCreateMultipartBody
-
-// ApiProjectsImportPredictionsCreateJSONRequestBody defines body for ApiProjectsImportPredictionsCreate for application/json ContentType.
-type ApiProjectsImportPredictionsCreateJSONRequestBody = ApiProjectsImportPredictionsCreateJSONBody
-
-// ApiProjectsImportPredictionsCreateFormdataRequestBody defines body for ApiProjectsImportPredictionsCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsImportPredictionsCreateFormdataRequestBody = ApiProjectsImportPredictionsCreateFormdataBody
-
-// ApiProjectsImportPredictionsCreateMultipartRequestBody defines body for ApiProjectsImportPredictionsCreate for multipart/form-data ContentType.
-type ApiProjectsImportPredictionsCreateMultipartRequestBody = ApiProjectsImportPredictionsCreateMultipartBody
-
-// ApiProjectsInterfaceCompatibilityCreateJSONRequestBody defines body for ApiProjectsInterfaceCompatibilityCreate for application/json ContentType.
-type ApiProjectsInterfaceCompatibilityCreateJSONRequestBody = InterfaceCompatibilityRequestRequest
-
-// ApiProjectsInterfaceCompatibilityCreateFormdataRequestBody defines body for ApiProjectsInterfaceCompatibilityCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsInterfaceCompatibilityCreateFormdataRequestBody = InterfaceCompatibilityRequestRequest
-
-// ApiProjectsInterfaceCompatibilityCreateMultipartRequestBody defines body for ApiProjectsInterfaceCompatibilityCreate for multipart/form-data ContentType.
-type ApiProjectsInterfaceCompatibilityCreateMultipartRequestBody = InterfaceCompatibilityRequestRequest
-
-// ApiProjectsMembersCreateJSONRequestBody defines body for ApiProjectsMembersCreate for application/json ContentType.
-type ApiProjectsMembersCreateJSONRequestBody = ProjectMemberRequest
-
-// ApiProjectsMembersCreateFormdataRequestBody defines body for ApiProjectsMembersCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsMembersCreateFormdataRequestBody = ProjectMemberRequest
-
-// ApiProjectsMembersCreateMultipartRequestBody defines body for ApiProjectsMembersCreate for multipart/form-data ContentType.
-type ApiProjectsMembersCreateMultipartRequestBody = ProjectMemberRequest
-
-// ApiProjectsMembersBulkCreateJSONRequestBody defines body for ApiProjectsMembersBulkCreate for application/json ContentType.
-type ApiProjectsMembersBulkCreateJSONRequestBody = ProjectMemberBulkAssignRequest
-
-// ApiProjectsMembersBulkCreateFormdataRequestBody defines body for ApiProjectsMembersBulkCreate for application/x-www-form-urlencoded ContentType.
-type ApiProjectsMembersBulkCreateFormdataRequestBody = ProjectMemberBulkAssignRequest

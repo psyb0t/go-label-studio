@@ -17,6 +17,407 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// NewApiProjectsLearningAssignmentsReorderPartialUpdateRequestWithFormdataBody calls the generic ApiProjectsLearningAssignmentsReorderPartialUpdate builder with application/x-www-form-urlencoded body
+func NewApiProjectsLearningAssignmentsReorderPartialUpdateRequestWithFormdataBody(server string, projectPk int, body ApiProjectsLearningAssignmentsReorderPartialUpdateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewApiProjectsLearningAssignmentsReorderPartialUpdateRequestWithBody(server, projectPk, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewApiProjectsLearningAssignmentsReorderPartialUpdateRequestWithBody constructs an http.Request for the ApiProjectsLearningAssignmentsReorderPartialUpdate method, with any body, and a specified content type
+func NewApiProjectsLearningAssignmentsReorderPartialUpdateRequestWithBody(server string, projectPk int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_pk", projectPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/projects/%s/learning-assignments/reorder/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewApiProjectsLearningAssignmentsDestroyRequest constructs an http.Request for the ApiProjectsLearningAssignmentsDestroy method
+func NewApiProjectsLearningAssignmentsDestroyRequest(server string, projectPk int, id int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_pk", projectPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/projects/%s/learning-assignments/%s/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApiProjectsMembersPausesListRequest constructs an http.Request for the ApiProjectsMembersPausesList method
+func NewApiProjectsMembersPausesListRequest(server string, projectPk int, userPk int, params *ApiProjectsMembersPausesListParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_pk", projectPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_pk", userPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/projects/%s/members/%s/pauses/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.IncludeDeleted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "include_deleted", *params.IncludeDeleted, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ordering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ordering", *params.Ordering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApiProjectsMembersPausesCreateRequest calls the generic ApiProjectsMembersPausesCreate builder with application/json body
+func NewApiProjectsMembersPausesCreateRequest(server string, projectPk int, userPk int, body ApiProjectsMembersPausesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewApiProjectsMembersPausesCreateRequestWithBody(server, projectPk, userPk, "application/json", bodyReader)
+}
+
+// NewApiProjectsMembersPausesCreateRequestWithFormdataBody calls the generic ApiProjectsMembersPausesCreate builder with application/x-www-form-urlencoded body
+func NewApiProjectsMembersPausesCreateRequestWithFormdataBody(server string, projectPk int, userPk int, body ApiProjectsMembersPausesCreateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewApiProjectsMembersPausesCreateRequestWithBody(server, projectPk, userPk, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewApiProjectsMembersPausesCreateRequestWithBody constructs an http.Request for the ApiProjectsMembersPausesCreate method, with any body, and a specified content type
+func NewApiProjectsMembersPausesCreateRequestWithBody(server string, projectPk int, userPk int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_pk", projectPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_pk", userPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/projects/%s/members/%s/pauses/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewApiProjectsMembersPausesDestroyRequest constructs an http.Request for the ApiProjectsMembersPausesDestroy method
+func NewApiProjectsMembersPausesDestroyRequest(server string, projectPk int, userPk int, id int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_pk", projectPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_pk", userPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/projects/%s/members/%s/pauses/%s/", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApiProjectsMembersPausesRetrieveRequest constructs an http.Request for the ApiProjectsMembersPausesRetrieve method
+func NewApiProjectsMembersPausesRetrieveRequest(server string, projectPk int, userPk int, id int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_pk", projectPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_pk", userPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/projects/%s/members/%s/pauses/%s/", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewApiProjectsMembersPausesPartialUpdateRequest calls the generic ApiProjectsMembersPausesPartialUpdate builder with application/json body
+func NewApiProjectsMembersPausesPartialUpdateRequest(server string, projectPk int, userPk int, id int, body ApiProjectsMembersPausesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewApiProjectsMembersPausesPartialUpdateRequestWithBody(server, projectPk, userPk, id, "application/json", bodyReader)
+}
+
+// NewApiProjectsMembersPausesPartialUpdateRequestWithFormdataBody calls the generic ApiProjectsMembersPausesPartialUpdate builder with application/x-www-form-urlencoded body
+func NewApiProjectsMembersPausesPartialUpdateRequestWithFormdataBody(server string, projectPk int, userPk int, id int, body ApiProjectsMembersPausesPartialUpdateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewApiProjectsMembersPausesPartialUpdateRequestWithBody(server, projectPk, userPk, id, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewApiProjectsMembersPausesPartialUpdateRequestWithBody constructs an http.Request for the ApiProjectsMembersPausesPartialUpdate method, with any body, and a specified content type
+func NewApiProjectsMembersPausesPartialUpdateRequestWithBody(server string, projectPk int, userPk int, id int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_pk", projectPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "user_pk", userPk, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/projects/%s/members/%s/pauses/%s/", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewApiProjectsMembersPausesUpdateRequest calls the generic ApiProjectsMembersPausesUpdate builder with application/json body
 func NewApiProjectsMembersPausesUpdateRequest(server string, projectPk int, userPk int, id int, body ApiProjectsMembersPausesUpdateJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -16937,6 +17338,86 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/organizations/{id}/seat-report (the `ApiOrganizationsSeatReportList` operationId).
 	ApiOrganizationsSeatReportListWithResponse(ctx context.Context, id int, params *ApiOrganizationsSeatReportListParams, reqEditors ...RequestEditorFn) (*ApiOrganizationsSeatReportListResponse, error)
 
+	// ApiOrganizationsServiceAccountsCreateWithBodyWithResponse ✨ Create service account
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+	//
+	// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+	//
+	// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+	//
+	// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+	ApiOrganizationsServiceAccountsCreateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiOrganizationsServiceAccountsCreateResponse, error)
+
+	// ApiOrganizationsServiceAccountsCreateWithResponse ✨ Create service account
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+	//
+	// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+	//
+	// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+	//
+	// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+	ApiOrganizationsServiceAccountsCreateWithResponse(ctx context.Context, id int, body ApiOrganizationsServiceAccountsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiOrganizationsServiceAccountsCreateResponse, error)
+
+	// ApiOrganizationsServiceAccountsCreateWithFormdataBodyWithResponse ✨ Create service account
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+	//
+	// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+	//
+	// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+	//
+	// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+	//
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+	ApiOrganizationsServiceAccountsCreateWithFormdataBodyWithResponse(ctx context.Context, id int, body ApiOrganizationsServiceAccountsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiOrganizationsServiceAccountsCreateResponse, error)
+
+	// ApiOrganizationsServiceAccountsTokenResetCreateWithResponse ✨ Reset service account token
+	//
+	// <Card href="https://humansignal.com/goenterprise">
+	//         <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+	//         <p style="margin-top: 10px; font-size: 14px;">
+	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+	//         </p>
+	//     </Card>
+	// Revoke every token of a service account and issue a new one. Requires the Owner or Administrator role. A service account cannot reset service account tokens, its own included: to rotate its own token, a service account uses `/api/token/rotate/`. An access token issued before the reset can keep working until it expires, a few minutes at most.
+	//
+	// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{id}/service-accounts/{user_pk}/token/reset/ (the `ApiOrganizationsServiceAccountsTokenResetCreate` operationId).
+	ApiOrganizationsServiceAccountsTokenResetCreateWithResponse(ctx context.Context, id int, userPk int, reqEditors ...RequestEditorFn) (*ApiOrganizationsServiceAccountsTokenResetCreateResponse, error)
+
 	// ApiOrganizationsSetDefaultRolePartialUpdateWithBodyWithResponse ✨ Update default role
 	//
 	// <Card href="https://humansignal.com/goenterprise">
@@ -17575,7 +18056,7 @@ type ClientWithResponsesInterface interface {
 	//             This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
 	//         </p>
 	//     </Card>
-	// Returns bucketed overall and per-dimension agreement time series across tasks with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
+	// Returns bucketed overall and per-dimension agreement time series across completed tasks (is_labeled=True, having met their overlap requirement) with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//

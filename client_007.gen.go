@@ -12,6 +12,88 @@ import (
 )
 
 // StatusCode returns HTTPResponse.StatusCode
+func (r ApiStoragesGcsSaRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiStoragesGcsSaRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApiStoragesGcsSaPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GCSSAImportStorage
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApiStoragesGcsSaPartialUpdateResponse) GetJSON200() *GCSSAImportStorage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiStoragesGcsSaPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiStoragesGcsSaPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ApiStoragesGcsSaPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ApiStoragesGcsSaPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ApiStoragesGcsSaSyncCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *GCSSAImportStorage
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ApiStoragesGcsSaSyncCreateResponse) GetJSON200() *GCSSAImportStorage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ApiStoragesGcsSaSyncCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ApiStoragesGcsSaSyncCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
 func (r ApiStoragesGcsSaSyncCreateResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
@@ -11169,6 +11251,118 @@ func (c *ClientWithResponses) ApiOrganizationsSeatReportListWithResponse(ctx con
 	return ParseApiOrganizationsSeatReportListResponse(rsp)
 }
 
+// ApiOrganizationsServiceAccountsCreateWithBodyWithResponse ✨ Create service account
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+//
+// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+//
+// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+//
+// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+func (c *ClientWithResponses) ApiOrganizationsServiceAccountsCreateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiOrganizationsServiceAccountsCreateResponse, error) {
+	rsp, err := c.ApiOrganizationsServiceAccountsCreateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiOrganizationsServiceAccountsCreateResponse(rsp)
+}
+
+// ApiOrganizationsServiceAccountsCreateWithResponse ✨ Create service account
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+//
+// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+//
+// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+//
+// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+func (c *ClientWithResponses) ApiOrganizationsServiceAccountsCreateWithResponse(ctx context.Context, id int, body ApiOrganizationsServiceAccountsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiOrganizationsServiceAccountsCreateResponse, error) {
+	rsp, err := c.ApiOrganizationsServiceAccountsCreate(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiOrganizationsServiceAccountsCreateResponse(rsp)
+}
+
+// ApiOrganizationsServiceAccountsCreateWithFormdataBodyWithResponse ✨ Create service account
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Create a service account in an organization. A service account has API access only and cannot log in to the app. Requires the Owner or Administrator role, and the caller must be allowed to assign the requested role. A service account cannot create other service accounts.
+//
+// Service accounts with the Manager, Reviewer or Annotator role only reach the workspaces and projects they are members of: pass `workspace_ids` and `project_ids`, or add the account as a member later. IDs that do not exist in the organization are ignored.
+//
+// The number of service accounts is limited by the license (1 by default). In Label Studio Enterprise Cloud the limit applies to the organization; on-prem it applies to the whole deployment.
+//
+// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+//
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{id}/service-accounts/ (the `ApiOrganizationsServiceAccountsCreate` operationId).
+func (c *ClientWithResponses) ApiOrganizationsServiceAccountsCreateWithFormdataBodyWithResponse(ctx context.Context, id int, body ApiOrganizationsServiceAccountsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiOrganizationsServiceAccountsCreateResponse, error) {
+	rsp, err := c.ApiOrganizationsServiceAccountsCreateWithFormdataBody(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiOrganizationsServiceAccountsCreateResponse(rsp)
+}
+
+// ApiOrganizationsServiceAccountsTokenResetCreateWithResponse ✨ Reset service account token
+//
+// <Card href="https://humansignal.com/goenterprise">
+//
+//	    <img style="pointer-events: none; margin-left: 0px; margin-right: 0px;" src="https://docs.humansignal.com/images/badge.svg" alt="Label Studio Enterprise badge"/>
+//	    <p style="margin-top: 10px; font-size: 14px;">
+//	        This endpoint is not available in Label Studio Community Edition. [Learn more about Label Studio Enterprise](https://humansignal.com/goenterprise)
+//	    </p>
+//	</Card>
+//
+// Revoke every token of a service account and issue a new one. Requires the Owner or Administrator role. A service account cannot reset service account tokens, its own included: to rotate its own token, a service account uses `/api/token/rotate/`. An access token issued before the reset can keep working until it expires, a few minutes at most.
+//
+// The response carries two credentials. `token` is the long-lived personal access token: it is returned only in this response, so store it securely. `access_token` is a short-lived token to send as `Authorization: Bearer <access_token>`. When it expires, get a new one by posting the personal access token as `refresh` to `/api/token/refresh/`.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{id}/service-accounts/{user_pk}/token/reset/ (the `ApiOrganizationsServiceAccountsTokenResetCreate` operationId).
+func (c *ClientWithResponses) ApiOrganizationsServiceAccountsTokenResetCreateWithResponse(ctx context.Context, id int, userPk int, reqEditors ...RequestEditorFn) (*ApiOrganizationsServiceAccountsTokenResetCreateResponse, error) {
+	rsp, err := c.ApiOrganizationsServiceAccountsTokenResetCreate(ctx, id, userPk, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseApiOrganizationsServiceAccountsTokenResetCreateResponse(rsp)
+}
+
 // ApiOrganizationsSetDefaultRolePartialUpdateWithBodyWithResponse ✨ Update default role
 //
 // <Card href="https://humansignal.com/goenterprise">
@@ -12157,7 +12351,7 @@ func (c *ClientWithResponses) ApiProjectsAnalyticsDataQualityAgreementAnalysisDi
 //	    </p>
 //	</Card>
 //
-// Returns bucketed overall and per-dimension agreement time series across tasks with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
+// Returns bucketed overall and per-dimension agreement time series across completed tasks (is_labeled=True, having met their overlap requirement) with at least two non-cancelled annotations. Tasks are placed into the time bucket of their latest non-cancelled annotation update (falling back to Task.updated_at). Empty buckets return null so charts can distinguish missing activity from 0% agreement.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -19820,199 +20014,4 @@ func (c *ClientWithResponses) ApiStoragesExportLocalfilesPartialUpdateWithFormda
 		return nil, err
 	}
 	return ParseApiStoragesExportLocalfilesPartialUpdateResponse(rsp)
-}
-
-// ApiStoragesExportLocalfilesSyncCreateWithResponse Sync export storage
-//
-// Sync tasks from a local file export storage connection.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/localfiles/{id}/sync (the `ApiStoragesExportLocalfilesSyncCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportLocalfilesSyncCreateWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportLocalfilesSyncCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportLocalfilesSyncCreate(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportLocalfilesSyncCreateResponse(rsp)
-}
-
-// ApiStoragesExportRedisListWithResponse Get all export storage
-//
-// Get a list of all Redis export storage connections.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/storages/export/redis (the `ApiStoragesExportRedisList` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisListWithResponse(ctx context.Context, params *ApiStoragesExportRedisListParams, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisListResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisList(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisListResponse(rsp)
-}
-
-// ApiStoragesExportRedisCreateWithBodyWithResponse Create export storage
-//
-// Create a new Redis export storage connection to store annotations.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/redis (the `ApiStoragesExportRedisCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisCreateWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisCreateResponse(rsp)
-}
-
-// ApiStoragesExportRedisCreateWithResponse Create export storage
-//
-// Create a new Redis export storage connection to store annotations.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/redis (the `ApiStoragesExportRedisCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisCreateWithResponse(ctx context.Context, body ApiStoragesExportRedisCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisCreate(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisCreateResponse(rsp)
-}
-
-// ApiStoragesExportRedisCreateWithFormdataBodyWithResponse Create export storage
-//
-// Create a new Redis export storage connection to store annotations.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/redis (the `ApiStoragesExportRedisCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisCreateWithFormdataBodyWithResponse(ctx context.Context, body ApiStoragesExportRedisCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisCreateWithFormdataBody(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisCreateResponse(rsp)
-}
-
-// ApiStoragesExportRedisValidateCreateWithBodyWithResponse Validate export storage
-//
-// Validate a specific Redis export storage connection.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/redis/validate (the `ApiStoragesExportRedisValidateCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisValidateCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisValidateCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisValidateCreateWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisValidateCreateResponse(rsp)
-}
-
-// ApiStoragesExportRedisValidateCreateWithResponse Validate export storage
-//
-// Validate a specific Redis export storage connection.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/redis/validate (the `ApiStoragesExportRedisValidateCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisValidateCreateWithResponse(ctx context.Context, body ApiStoragesExportRedisValidateCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisValidateCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisValidateCreate(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisValidateCreateResponse(rsp)
-}
-
-// ApiStoragesExportRedisValidateCreateWithFormdataBodyWithResponse Validate export storage
-//
-// Validate a specific Redis export storage connection.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/storages/export/redis/validate (the `ApiStoragesExportRedisValidateCreate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisValidateCreateWithFormdataBodyWithResponse(ctx context.Context, body ApiStoragesExportRedisValidateCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisValidateCreateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisValidateCreateWithFormdataBody(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisValidateCreateResponse(rsp)
-}
-
-// ApiStoragesExportRedisDestroyWithResponse Delete export storage
-//
-// Delete a specific Redis export storage connection.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/storages/export/redis/{id} (the `ApiStoragesExportRedisDestroy` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisDestroyResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisDestroy(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisDestroyResponse(rsp)
-}
-
-// ApiStoragesExportRedisRetrieveWithResponse Get export storage
-//
-// Get a specific Redis export storage connection.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/storages/export/redis/{id} (the `ApiStoragesExportRedisRetrieve` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisRetrieveResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisRetrieve(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisRetrieveResponse(rsp)
-}
-
-// ApiStoragesExportRedisPartialUpdateWithBodyWithResponse Update export storage
-//
-// Update a specific Redis export storage connection.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/storages/export/redis/{id} (the `ApiStoragesExportRedisPartialUpdate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisPartialUpdateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisPartialUpdateResponse(rsp)
-}
-
-// ApiStoragesExportRedisPartialUpdateWithResponse Update export storage
-//
-// Update a specific Redis export storage connection.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/storages/export/redis/{id} (the `ApiStoragesExportRedisPartialUpdate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisPartialUpdateWithResponse(ctx context.Context, id int, body ApiStoragesExportRedisPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisPartialUpdateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisPartialUpdate(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisPartialUpdateResponse(rsp)
-}
-
-// ApiStoragesExportRedisPartialUpdateWithFormdataBodyWithResponse Update export storage
-//
-// Update a specific Redis export storage connection.
-//
-// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PATCH /api/storages/export/redis/{id} (the `ApiStoragesExportRedisPartialUpdate` operationId).
-func (c *ClientWithResponses) ApiStoragesExportRedisPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body ApiStoragesExportRedisPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ApiStoragesExportRedisPartialUpdateResponse, error) {
-	rsp, err := c.ApiStoragesExportRedisPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseApiStoragesExportRedisPartialUpdateResponse(rsp)
 }

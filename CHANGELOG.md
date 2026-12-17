@@ -2,6 +2,40 @@
 
 All notable changes per release. Versions follow [semver](https://semver.org).
 
+## v0.14.2, 2026-12-17
+
+- Regenerated the generated code (8 files changed, 2205 insertions(+), 1488 deletions(-)).
+- `ActingRoleStartRoleEnum`: removed.
+- `ActingRoleStartRoleEnumAD`: removed.
+- `ActingRoleStartRoleEnumAN`: removed.
+- `ActingRoleStartRoleEnumMA`: removed.
+- `ActingRoleStartRoleEnumRE`: removed.
+- `ClientInterface.ApiOrganizationsServiceAccountsCreate`: added.
+- `ClientInterface.ApiOrganizationsServiceAccountsCreateWithBody`: added.
+- `ClientInterface.ApiOrganizationsServiceAccountsCreateWithFormdataBody`: added.
+- `ClientInterface.ApiOrganizationsServiceAccountsTokenResetCreate`: added.
+- `ClientWithResponsesInterface.ApiOrganizationsServiceAccountsCreateWithBodyWithResponse`: added.
+- `ClientWithResponsesInterface.ApiOrganizationsServiceAccountsCreateWithFormdataBodyWithResponse`: added.
+- `ClientWithResponsesInterface.ApiOrganizationsServiceAccountsCreateWithResponse`: added.
+- `ClientWithResponsesInterface.ApiOrganizationsServiceAccountsTokenResetCreateWithResponse`: added.
+- `(*Client).ApiOrganizationsServiceAccountsCreate`: added.
+- `(*Client).ApiOrganizationsServiceAccountsCreateWithBody`: added.
+- `(*Client).ApiOrganizationsServiceAccountsCreateWithFormdataBody`: added.
+- `(*Client).ApiOrganizationsServiceAccountsTokenResetCreate`: added.
+- `(*ClientWithResponses).ApiOrganizationsServiceAccountsCreateWithBodyWithResponse`: added.
+- `(*ClientWithResponses).ApiOrganizationsServiceAccountsCreateWithFormdataBodyWithResponse`: added.
+- `(*ClientWithResponses).ApiOrganizationsServiceAccountsCreateWithResponse`: added.
+- `(*ClientWithResponses).ApiOrganizationsServiceAccountsTokenResetCreateWithResponse`: added.
+- `ApiOrganizationsServiceAccountsCreateFormdataRequestBody`: added.
+- `ApiOrganizationsServiceAccountsCreateJSONRequestBody`: added.
+- `ApiOrganizationsServiceAccountsCreateMultipartRequestBody`: added.
+- `ApiOrganizationsServiceAccountsCreateResponse`: added.
+- `ApiOrganizationsServiceAccountsTokenResetCreateResponse`: added.
+- `ClientInterface.ApiOrganizationsServiceAccountsCreate`: added.
+- `ClientInterface.ApiOrganizationsServiceAccountsCreateWithBody`: added.
+- `ClientInterface.ApiOrganizationsServiceAccountsCreateWithFormdataBody`: added.
+- `ClientInterface.ApiOrganizationsServiceAccountsTokenResetCreate`: added.
+
 ## v0.14.1, 2026-12-16
 
 - Added the endpoint `GET /api/projects/{id}/analytics/data-quality/agreement-analysis/over-time/`. `Client` has `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieve`, and `ClientWithResponses` has `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveWithResponse`. The package also adds `ApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse`, `NewApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveRequest` and `ParseApiProjectsAnalyticsDataQualityAgreementAnalysisOverTimeRetrieveResponse`.
